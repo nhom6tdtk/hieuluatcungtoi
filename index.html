@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TÌM HIỂU PHÁP LUẬT</title>
+  <!-- Thêm Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+            font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa; 
+      color: #333;
+    }
+    header {
+           background-image: linear-gradient(135deg, #005f73, #0a9396), url("data:image/svg+xml,%3Csvg width='10' height='10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-1 1l2-2M0 10l10-10M9 11l2-2' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.1'/%3E%3C/svg%3E");
+      color: white;
+      text-align: center;
+      padding: 30px 20px; 
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 2.25rem;
+    }
+    #search-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 15px;
+      gap: 10px;
+    }
+    #search {
+      width: 50%;
+      max-width: 500px;
+      padding: 12px 15px;
+      border-radius: 25px; 
+      border: none;
+      font-size: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    #search:focus {
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transform: scale(1.02);
+    }
+    #voice-btn {
+      padding: 12px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%; 
+      border: none;
+      cursor: pointer;
+      
+      background: linear-gradient(135deg, #ee9b00, #ca6702);
+      color: white;
+      font-weight: bold;
+      font-size: 1.5rem; 
+      line-height: 1;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+    }
+    #voice-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    #voice-btn.listening {
+      background: linear-gradient(135deg, #d00000, #9d0208); /* Màu đỏ */
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(208, 0, 0, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(208, 0, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(208, 0, 0, 0); }
+    }
+
+    #law-list {
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .law {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-left: 5px solid #0a9396; 
+    }
+    .law:hover {
+      background: #fdfdfd;
+      transform: translateY(-5px); 
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    .law h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #005f73;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .law p {
+      margin-bottom: 0;
+      color: #555;
+      line-height: 1.6;
+    }
+    footer {
+      text-align: center;
+      background: #343a40; 
+      color: #ccc;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+       #law-modal {
+      display: none; 
+      position: fixed; 
+      z-index: 100; 
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto; 
+      background-color: rgba(0,0,0,0.6); 
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(5px); 
+    }
+    #modal-content {
+      background-color: #fefefe;
+      margin: auto;
+      padding: 0;
+      border: none;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 15px; 
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, #005f73, #0a9396);
+      color: white;
+      padding: 15px 25px;
+    }
+    #modal-header h2 {
+      margin: 0;
+      font-size: 1.75rem;
+    }
+    #close-modal-btn {
+      color: #fff;
+      font-size: 32px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    #close-modal-btn:hover {
+      transform: scale(1.2);
+      color: #f0f0f0;
+    }
+    #modal-body {
+      overflow-y: auto;
+      padding: 25px;
+      flex-grow: 1;
+      line-height: 1.7;
+      color: #333;
+    }
+       #modal-body h3 {
+      color: #005f73;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+      margin-top: 10px;
+    }
+    #modal-body p {
+      margin-bottom: 15px;
+    }
+    #modal-body strong {
+      color: #000;
+    }
+
+    #modal-footer {
+      padding: 15px 25px;
+      border-top: 1px solid #ddd;
+      text-align: right;
+      background: #f9f9f9;
+    }
+    #speak-modal-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #005f73, #0a9396);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    #speak-modal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>HIỂU LUẬT CÙNG TÔI</h1>
+    <div id="search-container">
+      <input id="search" type="text" placeholder="Tìm kiếm văn bản pháp luật...">
+      <button id="voice-btn">🎤</button>
+    </div>
+  </header>
+
+  <main id="law-list"></main>
+
+  <footer>
+    <p>&copy; 2025 - Hiểu luật cùng tôi</p>
+  </footer>
+
+  <!-- MODAL HTML (Không đổi) -->
+  <div id="law-modal">
+    <div id="modal-content">
+      <div id="modal-header">
+        <h2 id="modal-title">Tiêu đề Luật</h2>
+        <span id="close-modal-btn">&times;</span>
+      </div>
+      <div id="modal-body">
+        <p>Nội dung chi tiết của văn bản luật sẽ xuất hiện ở đây...</p>
+      </div>
+      <div id="modal-footer">
+        <button id="speak-modal-btn">🔊 Đọc văn bản</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+        const laws = [
+      { 
+        id: 1, 
+        title: "Bộ luật Dân sự 2015", 
+        content: "Bộ luật Dân sự 2015 quy định về quyền, nghĩa vụ của cá nhân, pháp nhân trong các quan hệ dân sự...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Bộ luật này quy định địa vị pháp lý, chuẩn mực pháp lý về cách ứng xử của cá nhân, pháp nhân; quyền, nghĩa vụ về nhân thân và tài sản của cá nhân, pháp nhân trong các quan hệ được hình thành trên cơ sở bình đẳng, tự do ý chí, độc lập về tài sản và tự chịu trách nhiệm (sau đây gọi chung là quan hệ dân sự).</p>
+          <p><strong>Điều 2. Công nhận, tôn trọng, bảo vệ và bảo đảm quyền dân sự</strong></p>
+          <p>1. Ở nước Cộng hòa xã hội chủ nghĩa Việt Nam, các quyền dân sự được công nhận, tôn trọng, bảo vệ và bảo đảm theo Hiến pháp và pháp luật.</p>
+          <p>2. Quyền dân sự chỉ có thể bị hạn chế theo quy định của luật trong trường hợp cần thiết vì lý do quốc phòng, an ninh quốc gia, trật tự, an toàn xã hội, đạo đức xã hội, sức khỏe của cộng đồng.</p>
+          <p><strong>Điều 3.Các nguyên tắc cơ bản của pháp luật dân sự</strong></p>
+          <p>1. Mọi cá nhân, pháp nhân đều bình đẳng, không được lấy bất kỳ lý do nào để phân biệt đối xử; được pháp luật bảo hộ như nhau về các quyền nhân thân và tài sản.</p>
+          <p>2. Cá nhân, pháp nhân xác lập, thực hiện, chấm dứt quyền, nghĩa vụ dân sự của mình trên cơ sở tự do, tự nguyện cam kết, thỏa thuận. Mọi cam kết, thỏa thuận không vi phạm điều cấm của luật, không trái đạo đức xã hội có hiệu lực thực hiện đối với các bên và phải được chủ thể khác tôn trọng.</p>
+          <p>3. Cá nhân, pháp nhân phải xác lập, thực hiện, chấm dứt quyền, nghĩa vụ dân sự của mình một cách thiện chí, trung thực.</p>
+          <p>4. Việc xác lập, thực hiện, chấm dứt quyền, nghĩa vụ dân sự không được xâm phạm đến lợi ích quốc gia, dân tộc, lợi ích công cộng, quyền và lợi ích hợp pháp của người khác.</p>
+          <p>5. Cá nhân, pháp nhân phải tự chịu trách nhiệm về việc không thực hiện hoặc thực hiện không đúng nghĩa vụ dân sự.</p>
+          <p><strong>Điều 4. Áp dụng Bộ luật dân sự</strong></p>
+          <p>1. Bộ luật này là luật chung điều chỉnh các quan hệ dân sự.</p>
+          <p>2. Luật khác có liên quan điều chỉnh quan hệ dân sự trong các lĩnh vực cụ thể không được trái với các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật này.</p>
+          <p>3. Trường hợp luật khác có liên quan không quy định hoặc có quy định nhưng vi phạm khoản 2 Điều này thì quy định của Bộ luật này được áp dụng.</p>
+          <p>4. Trường hợp có sự khác nhau giữa quy định của Bộ luật này và điều ước quốc tế mà Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên về cùng một vấn đề thì áp dụng quy định của điều ước quốc tế.</p>
+          <p><strong>Điều 5. Áp dụng tập quán</strong></p>
+          <p1. Tập quán là quy tắc xử sự có nội dung rõ ràng để xác định quyền, nghĩa vụ của cá nhân, pháp nhân trong quan hệ dân sự cụ thể, được hình thành và lặp đi lặp lại nhiều lần trong một thời gian dài, được thừa nhận và áp dụng rộng rãi trong một vùng, miền, dân tộc, cộng đồng dân cư hoặc trong một lĩnh vực dân sự.></p>
+          <p>2. Trường hợp các bên không có thỏa thuận và pháp luật không quy định thì có thể áp dụng tập quán nhưng tập quán áp dụng không được trái với các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật này.</p>
+          <p><strong>Điều 6. Áp dụng tương tự pháp luật</strong></p>
+          <p>1. Trường hợp phát sinh quan hệ thuộc phạm vi điều chỉnh của pháp luật dân sự mà các bên không có thỏa thuận, pháp luật không có quy định và không có tập quán được áp dụng thì áp dụng quy định của pháp luật điều chỉnh quan hệ dân sự tương tự.</p>
+          <p>2. Trường hợp không thể áp dụng tương tự pháp luật theo quy định tại khoản 1 Điều này thì áp dụng các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật này, án lệ, lẽ công bằng.</p>
+          <p><strongĐiều 7. Chính sách của Nhà nước đối với quan hệ dân sự></strong></p>
+          <p>1. Việc xác lập, thực hiện, chấm dứt quyền, nghĩa vụ dân sự phải bảo đảm giữ gìn bản sắc dân tộc, tôn trọng và phát huy phong tục, tập quán, truyền thống tốt đẹp, tình đoàn kết, tương thân, tương ái, mỗi người vì cộng đồng, cộng đồng vì mỗi người và các giá trị đạo đức cao đẹp của các dân tộc cùng sinh sống trên đất nước Việt Nam.</p>
+          <p>2. Trong quan hệ dân sự, việc hòa giải giữa các bên phù hợp với quy định của pháp luật được khuyến khích.</p>
+          <h3>Chương II: XÁC LẬP, THỰC HIỆN VÀ BẢO VỆ QUYỀN DÂN SỰ</h3>
+          <p><strong>Điều 8. Căn cứ xác lập quyền dân sự</strong></p>
+          <p>Quyền dân sự được xác lập từ các căn cứ sau đây:</p>
+          <p>1. Hợp đồng.</p>
+          <p>2. Hành vi pháp lý đơn phương.</p>
+          <p>3. Quyết định của Tòa án, cơ quan có thẩm quyền khác theo quy định của luậ</p>
+          <p>4. Kết quả của lao động, sản xuất, kinh doanh; kết quả của hoạt động sáng tạo ra đối tượng quyền sở hữu trí tuệ.</p>
+          <p>5. Chiếm hữu tài sản.</p>
+          <p>6. Sử dụng tài sản, được lợi về tài sản không có căn cứ pháp luật.</p>
+          <p>7. Bị thiệt hại do hành vi trái pháp luật.</p>
+          <p>8. Thực hiện công việc không có ủy quyền</p>
+          <p>9. Căn cứ khác do pháp luật quy định.</p>
+          <p><strong>Điều 9. Thực hiện quyền dân sự</strong></p>
+          <p>1. Cá nhân, pháp nhân thực hiện quyền dân sự theo ý chí của mình, không được trái với quy định tại Điều 3 và Điều 10 của Bộ luật này</p>
+          <p>2. Việc cá nhân, pháp nhân không thực hiện quyền dân sự của mình không phải là căn cứ làm chấm dứt quyền, trừ trường hợp luật có quy định khác.</p>
+          <p><strong>Điều 10. Giới hạn việc thực hiện quyền dân sự</strong></p>
+          <p>1. Cá nhân, pháp nhân không được lạm dụng quyền dân sự của mình gây thiệt hại cho người khác, để vi phạm nghĩa vụ của mình hoặc thực hiện mục đích khác trái pháp luật.</p>
+          <p>2. Trường hợp cá nhân, pháp nhân không tuân thủ quy định tại khoản 1 Điều này thì Tòa án hoặc cơ quan có thẩm quyền khác căn cứ vào tính chất, hậu quả của hành vi vi phạm mà có thể không bảo vệ một phần hoặc toàn bộ quyền của họ, buộc bồi thường nếu gây thiệt hại và có thể áp dụng chế tài khác do luật quy định.</p>
+        `
+      },
+      { 
+        id: 2, 
+        title: "Luật Lao động 2019", 
+        content: "Luật Lao động 2019 quy định về quan hệ lao động giữa người lao động và người sử dụng lao động...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Bộ luật lao động quy định tiêu chuẩn lao động; quyền, nghĩa vụ, trách nhiệm của người lao động, người sử dụng lao động, tổ chức đại diện người lao động tại cơ sở, tổ chức đại diện người sử dụng lao động trong quan hệ lao động và các quan hệ khác liên quan trực tiếp đến quan hệ lao động; quản lý nhà nước về lao động.</p>
+          <p><strong>Điều 3. Giải thích từ ngữ</strong></p>
+          <p>1. Người lao động là người làm việc cho người sử dụng lao động theo thỏa thuận, được trả lương và chịu sự quản lý, điều hành, giám sát của người sử dụng lao động.</p>
+          <p>2. Người sử dụng lao động</p>
+          <p>3. Người lao động nước ngoài làm việc tại Việt Nam</p>
+          <p>4. Cơ quan, tổ chức, cá nhân khác có liên quan trực tiếp đến quan hệ lao động.</p>
+          <p><strong>Điều 3. Giải thích từ ngữ</strong></p>
+          <p>Trong Bộ luật này, các từ ngữ dưới đây được hiểu như sau:</p>
+          <p>1. Người lao động là người làm việc cho người sử dụng lao động theo thỏa thuận, được trả lương và chịu sự quản lý, điều hành, giám sát của người sử dụng lao động.</p>
+          <p>Độ tuổi lao động tối thiểu của người lao động là đủ 15 tuổi, trừ trường hợp quy định tại Mục 1 Chương XI của Bộ luật này.</p>
+          <p>2. Người sử dụng lao động là doanh nghiệp, cơ quan, tổ chức, hợp tác xã, hộ gia đình, cá nhân có thuê mướn, sử dụng người lao động làm việc cho mình theo thỏa thuận; trường hợp người sử dụng lao động là cá nhân thì phải có năng lực hành vi dân sự đầy đủ.</p>
+          <p>3. Tổ chức đại diện người lao động tại cơ sở là tổ chức được thành lập trên cơ sở tự nguyện của người lao động tại một đơn vị sử dụng lao động nhằm mục đích bảo vệ quyền và lợi ích hợp pháp, chính đáng của người lao động trong quan hệ lao động thông qua thương lượng tập thể hoặc các hình thức khác theo quy định của pháp luật về lao động. Tổ chức đại diện người lao động tại cơ sở bao gồm công đoàn cơ sở và tổ chức của người lao động tại doanh nghiệp.</p>
+          <p>4. Tổ chức đại diện người sử dụng lao động là tổ chức được thành lập hợp pháp, đại diện và bảo vệ quyền, lợi ích hợp pháp của người sử dụng lao động trong quan hệ lao động.</p>
+          <p>5. Quan hệ lao động là quan hệ xã hội phát sinh trong việc thuê mướn, sử dụng lao động, trả lương giữa người lao động, người sử dụng lao động, các tổ chức đại diện của các bên, cơ quan nhà nước có thẩm quyền. Quan hệ lao động bao gồm quan hệ lao động cá nhân và quan hệ lao động tập thể.</p>
+          <p>6. Người làm việc không có quan hệ lao động là người làm việc không trên cơ sở thuê mướn bằng hợp đồng lao động.</p>
+          <p>7. Cưỡng bức lao động là việc dùng vũ lực, đe dọa dùng vũ lực hoặc các thủ đoạn khác để ép buộc người lao động phải làm việc trái ý muốn của họ.</p>
+          <p>8. Phân biệt đối xử trong lao động là hành vi phân biệt, loại trừ hoặc ưu tiên dựa trên chủng tộc, màu da, nguồn gốc quốc gia hoặc nguồn gốc xã hội, dân tộc, giới tính, độ tuổi, tình trạng thai sản, tình trạng hôn nhân, tôn giáo, tín ngưỡng, chính kiến, khuyết tật, trách nhiệm gia đình hoặc trên cơ sở tình trạng nhiễm HIV hoặc vì lý do thành lập, gia nhập và hoạt động công đoàn, tổ chức của người lao động tại doanh nghiệp có tác động làm ảnh hưởng đến bình đẳng về cơ hội việc làm hoặc nghề nghiệp.</p>
+          <p>Việc phân biệt, loại trừ hoặc ưu tiên xuất phát từ yêu cầu đặc thù của công việc và các hành vi duy trì, bảo vệ việc làm cho người lao động dễ bị tổn thương thì không bị xem là phân biệt đối xử.</p>
+          <p>9. Quấy rối tình dục tại nơi làm việc là hành vi có tính chất tình dục của bất kỳ người nào đối với người khác tại nơi làm việc mà không được người đó mong muốn hoặc chấp nhận. Nơi làm việc là bất kỳ nơi nào mà người lao động thực tế làm việc theo thỏa thuận hoặc phân công của người sử dụng lao động.</p>
+          <p><strong>Điều 4. Chính sách của Nhà nước về lao động</strong></p>
+          <p>1. Bảo đảm quyền và lợi ích hợp pháp, chính đáng của người lao động, người làm việc không có quan hệ lao động; khuyến khích những thỏa thuận bảo đảm cho người lao động có điều kiện thuận lợi hơn so với quy định của pháp luật về lao động.</p>
+          <p>2. Bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động, quản lý lao động đúng pháp luật, dân chủ, công bằng, văn minh và nâng cao trách nhiệm xã hội</p>
+          <p>3. Tạo điều kiện thuận lợi đối với hoạt động tạo việc làm, tự tạo việc làm, dạy nghề và học nghề để có việc làm; hoạt động sản xuất, kinh doanh thu hút nhiều lao động; áp dụng một số quy định của Bộ luật này đối với người làm việc không có quan hệ lao động.</p>
+          <p>4. Có chính sách phát triển, phân bố nguồn nhân lực; nâng cao năng suất lao động; đào tạo, bồi dưỡng và nâng cao trình độ, kỹ năng nghề cho người lao động; hỗ trợ duy trì, chuyển đổi nghề nghiệp, việc làm cho người lao động; ưu đãi đối với người lao động có trình độ chuyên môn, kỹ thuật cao đáp ứng yêu cầu của cách mạng công nghiệp, sự nghiệp công nghiệp hóa, hiện đại hóa đất nước.</p>
+          <p>5. Có chính sách phát triển thị trường lao động, đa dạng các hình thức kết nối cung, cầu lao động.</p>
+          <p>6. Thúc đẩy người lao động và người sử dụng lao động đối thoại, thương lượng tập thể, xây dựng quan hệ lao động tiến bộ, hài hòa và ổn định.</p>
+          <p>7. Bảo đảm bình đẳng giới; quy định chế độ lao động và chính sách xã hội nhằm bảo vệ lao động nữ, lao động là người khuyết tật, người lao động cao tuổi, lao động chưa thành niên.</p>
+          <p><strong>Điều 5. Quyền và nghĩa vụ của người lao động</strong></p>
+          <p>1. Người lao động có các quyền sau đây:</p>
+          <p>a) Làm việc; tự do lựa chọn việc làm, nơi làm việc, nghề nghiệp, học nghề, nâng cao trình độ nghề nghiệp; không bị phân biệt đối xử, cưỡng bức lao động, quấy rối tình dục tại nơi làm việc;</p>
+          <p>b) Hưởng lương phù hợp với trình độ, kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động; được bảo hộ lao động, làm việc trong điều kiện bảo đảm về an toàn, vệ sinh lao động; nghỉ theo chế độ, nghỉ hằng năm có hưởng lương và được hưởng phúc lợi tập thể;</p>
+          <pc) Thành lập, gia nhập, hoạt động trong tổ chức đại diện người lao động, tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật; yêu cầu và tham gia đối thoại, thực hiện quy chế dân chủ, thương lượng tập thể với người sử dụng lao động và được tham vấn tại nơi làm việc để bảo vệ quyền và lợi ích hợp pháp, chính đáng của mình; tham gia quản lý theo nội quy của người sử dụng lao động;></p>
+          <p>d) Từ chối làm việc nếu có nguy cơ rõ ràng đe dọa trực tiếp đến tính mạng, sức khỏe trong quá trình thực hiện công việc;</p>
+          <p>đ) Đơn phương chấm dứt hợp đồng lao động;</p>
+          <p>e) Đình công;</p>
+          <p>g) Các quyền khác theo quy định của pháp luật.</p>
+          <p>2. Người lao động có các nghĩa vụ sau đây:</p>
+<p>a) Thực hiện hợp đồng lao động, thỏa ước lao động tập thể và thỏa thuận hợp pháp khác;</p>
+<p>b) Chấp hành kỷ luật lao động, nội quy lao động; tuân theo sự quản lý, điều hành, giám sát của người sử dụng lao động;</p>
+<p>c) Thực hiện quy định của pháp luật về lao động, việc làm, giáo dục nghề nghiệp, bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp và an toàn, vệ sinh lao động.</p>
+<p><strong>Điều 6. Quyền và nghĩa vụ của người sử dụng lao động</strong></p>
+<p>1. Người sử dụng lao động có các quyền sau đây:</p>
+<p>a) Tuyển dụng, bố trí, quản lý, điều hành, giám sát lao động; khen thưởng và xử lý vi phạm kỷ luật lao động;</p>
+<p>b) Thành lập, gia nhập, hoạt động trong tổ chức đại diện người sử dụng lao động, tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật;</p>
+<p>c) Yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể; tham gia giải quyết tranh chấp lao động, đình công; đối thoại, trao đổi với tổ chức đại diện người lao động về các vấn đề trong quan hệ lao động, cải thiện đời sống vật chất và tinh thần của người lao động;</p>
+<p>d) Đóng cửa tạm thời nơi làm việc;</p>
+<p>đ) Các quyền khác theo quy định của pháp luật.</p>
+<p>2. Người sử dụng lao động có các nghĩa vụ sau đây:</p>
+<p>a) Thực hiện hợp đồng lao động, thỏa ước lao động tập thể và thỏa thuận hợp pháp khác; tôn trọng danh dự, nhân phẩm của người lao động;</p>
+<p>b) Thiết lập cơ chế và thực hiện đối thoại, trao đổi với người lao động và tổ chức đại diện người lao động; thực hiện quy chế dân chủ ở cơ sở tại nơi làm việc;</p>
+<p>c) Đào tạo, đào tạo lại, bồi dưỡng nâng cao trình độ, kỹ năng nghề nhằm duy trì, chuyển đổi nghề nghiệp, việc làm cho người lao động;</p>
+<p>d) Thực hiện quy định của pháp luật về lao động, việc làm, giáo dục nghề nghiệp, bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp và an toàn, vệ sinh lao động; xây dựng và thực hiện các giải pháp phòng, chống quấy rối tình dục tại nơi làm việc;</p>
+<p>đ) Tham gia phát triển tiêu chuẩn kỹ năng nghề quốc gia, đánh giá, công nhận kỹ năng nghề cho người lao động.</p>
+<p><strong>Điều 7. Xây dựng quan hệ lao động</strong></p>
+<p>1. Quan hệ lao động được xác lập qua đối thoại, thương lượng, thỏa thuận theo nguyên tắc tự nguyện, thiện chí, bình đẳng, hợp tác, tôn trọng quyền và lợi ích hợp pháp của nhau.</p>
+<p>2. Người sử dụng lao động, tổ chức đại diện người sử dụng lao động và người lao động, tổ chức đại diện người lao động xây dựng quan hệ lao động tiến bộ, hài hòa và ổn định với sự hỗ trợ của cơ quan nhà nước có thẩm quyền.</p>
+<p>3. Công đoàn tham gia cùng với cơ quan nhà nước có thẩm quyền hỗ trợ xây dựng quan hệ lao động tiến bộ, hài hòa và ổn định; giám sát việc thi hành quy định của pháp luật về lao động; bảo vệ quyền và lợi ích hợp pháp, chính đáng của người lao động.</p>
+<p>4. Phòng Thương mại và Công nghiệp Việt Nam, Liên minh Hợp tác xã Việt Nam và các tổ chức đại diện của người sử dụng lao động khác được thành lập theo quy định của pháp luật có vai trò đại diện, bảo vệ quyền và lợi ích hợp pháp của người sử dụng lao động, tham gia xây dựng quan hệ lao động tiến bộ, hài hòa và ổn định.</p>
+<p<strong>Điều 8. Các hành vi bị nghiêm cấm trong lĩnh vực lao động</strong></p>
+<p>1. Phân biệt đối xử trong lao động.</p>
+<p>2. Ngược đãi người lao động, cưỡng bức lao động.</p>
+<p>3. Quấy rối tình dục tại nơi làm việc.</p>
+<p>4. Lợi dụng danh nghĩa dạy nghề, tập nghề để trục lợi, bóc lột sức lao động hoặc lôi kéo, dụ dỗ, ép buộc người học nghề, người tập nghề vào hoạt động trái pháp luật.</p>
+<p>5. Sử dụng lao động chưa qua đào tạo hoặc chưa có chứng chỉ kỹ năng nghề quốc gia đối với nghề, công việc phải sử dụng lao động đã được đào tạo hoặc phải có chứng chỉ kỹ năng nghề quốc gia.</p>
+<p>6. Lôi kéo, dụ dỗ, hứa hẹn, quảng cáo gian dối hoặc thủ đoạn khác để lừa gạt người lao động hoặc để tuyển dụng người lao động với mục đích mua bán người, bóc lột, cưỡng bức lao động hoặc lợi dụng dịch vụ việc làm, hoạt động đưa người lao động đi làm việc ở nước ngoài theo hợp đồng để thực hiện hành vi trái pháp luật.</p>
+<p>7. Sử dụng lao động chưa thành niên trái pháp luật.</p>
+<h3>Chương II: VIỆC LÀM, TUYỂN DỤNG VÀ QUẢN LÝ LAO ĐỘNG</h3>
+<p><strong>Điều 9. Việc làm, giải quyết việc làm</strong></p>
+<p>1. Việc làm là hoạt động lao động tạo ra thu nhập mà pháp luật không cấm.</p>
+<p>2. Nhà nước, người sử dụng lao động và xã hội có trách nhiệm tham gia giải quyết việc làm, bảo đảm cho mọi người có khả năng lao động đều có cơ hội có việc làm.</p>
+<p><strong>Điều 10. Quyền làm việc của người lao động</strong></p>
+<p>1. Được tự do lựa chọn việc làm, làm việc cho bất kỳ người sử dụng lao động nào và ở bất kỳ nơi nào mà pháp luật không cấm.</p>
+<p>2. Trực tiếp liên hệ với người sử dụng lao động hoặc thông qua tổ chức dịch vụ việc làm để tìm kiếm việc làm theo nguyện vọng, khả năng, trình độ nghề nghiệp và sức khỏe của mình.</p>
+        `
+      },
+      { 
+        id: 3, 
+        title: "Luật Doanh nghiệp 2020", 
+        content: "Luật Doanh nghiệp 2020 quy định về việc thành lập, tổ chức quản lý, tổ chức lại, giải thể...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định về việc thành lập, tổ chức quản lý, tổ chức lại, giải thể và hoạt động có liên quan của doanh nghiệp, bao gồm công ty trách nhiệm hữu hạn, công ty cổ phần, công ty hợp danh và doanh nghiệp tư nhân; quy định về nhóm công ty.</p>
+          <p>Điều 2. Đối tượng áp dụng</p>
+<p>1. Doanh nghiệp.</p>
+<p>2. Cơ quan, tổ chức, cá nhân có liên quan đến việc thành lập, tổ chức quản lý, tổ chức lại, giải thể và hoạt động có liên quan của doanh nghiệp.</p>
+<p><strong>Điều 3. Áp dụng Luật Doanh nghiệp và luật khác</strong></p>
+<p>Trường hợp luật khác có quy định đặc thù về việc thành lập, tổ chức quản lý, tổ chức lại, giải thể và hoạt động có liên quan của doanh nghiệp thì áp dụng quy định của luật đó.</p>
+<p><strong>Điều 4. Giải thích từ ngữ</strong></p>
+<p>Trong Luật này, các từ ngữ dưới đây được hiểu như sau:</p>
+<p>1. Bản sao là giấy tờ được sao từ sổ gốc hoặc được chứng thực từ bản chính bởi cơ quan, tổ chức có thẩm quyền hoặc đã được đối chiếu với bản chính.</p>
+<p>2. Cá nhân nước ngoài là người mang giấy tờ xác định quốc tịch nước ngoài.</p>
+<p>3. Cổ đông là cá nhân, tổ chức sở hữu ít nhất một cổ phần của công ty cổ phần.</p>
+<p>4. Cổ đông sáng lập là cổ đông sở hữu ít nhất một cổ phần phổ thông và ký tên trong danh sách cổ đông sáng lập công ty cổ phần.</p>
+<p>5. Cổ tức là khoản lợi nhuận ròng được trả cho mỗi cổ phần bằng tiền mặt hoặc bằng tài sản khác.</p>
+<p>6. Công ty bao gồm công ty trách nhiệm hữu hạn, công ty cổ phần và công ty hợp danh.</p>
+<p>7. Công ty trách nhiệm hữu hạn bao gồm công ty trách nhiệm hữu hạn một thành viên và công ty trách nhiệm hữu hạn hai thành viên trở lên.</p>
+<p>8. Cổng thông tin quốc gia về đăng ký doanh nghiệp là cổng thông tin điện tử được sử dụng để đăng ký doanh nghiệp qua mạng thông tin điện tử, công bố thông tin về đăng ký doanh nghiệp và truy cập thông tin về đăng ký doanh nghiệp.</p>
+<p>9. Cơ sở dữ liệu quốc gia về đăng ký doanh nghiệp là tập hợp dữ liệu về đăng ký doanh nghiệp trên phạm vi toàn quốc.</p>
+<p>10. Doanh nghiệp là tổ chức có tên riêng, có tài sản, có trụ sở giao dịch, được thành lập hoặc đăng ký thành lập theo quy định của pháp luật nhằm mục đích kinh doanh.</p>
+<p>11. Doanh nghiệp nhà nước bao gồm các doanh nghiệp do Nhà nước nắm giữ trên 50% vốn điều lệ, tổng số cổ phần có quyền biểu quyết theo quy định tại Điều 88 của Luật này.</p>
+<p>12. Doanh nghiệp Việt Nam là doanh nghiệp được thành lập hoặc đăng ký thành lập theo quy định của pháp luật Việt Nam và có trụ sở chính tại Việt Nam.</p>
+<p>13. Địa chỉ liên lạc là địa chỉ đăng ký trụ sở chính đối với tổ chức; địa chỉ thường trú hoặc nơi làm việc hoặc địa chỉ khác của cá nhân mà người đó đăng ký với doanh nghiệp để làm địa chỉ liên lạc.</p>
+<p>14. Giá thị trường của phần vốn góp hoặc cổ phần là giá giao dịch trên thị trường tại thời điểm liền kề trước đó, giá thỏa thuận giữa người bán và người mua hoặc giá do một tổ chức thẩm định giá xác định.</p>
+<p>15. Giấy chứng nhận đăng ký doanh nghiệp là văn bản bằng bản giấy hoặc bản điện tử ghi lại những thông tin về đăng ký doanh nghiệp mà Cơ quan đăng ký kinh doanh cấp cho doanh nghiệp.</p>
+<p>16. Giấy tờ pháp lý của cá nhân là một trong các loại giấy tờ sau đây: thẻ Căn cước công dân, Giấy chứng minh nhân dân, Hộ chiếu, giấy tờ chứng thực cá nhân hợp pháp khác.</p>
+<p>17. Giấy tờ pháp lý của tổ chức là một trong các loại giấy tờ sau đây: Quyết định thành lập, Giấy chứng nhận đăng ký doanh nghiệp, tài liệu tương đương khác.</p>
+<p>18. Góp vốn là việc góp tài sản để tạo thành vốn điều lệ của công ty, bao gồm góp vốn để thành lập công ty hoặc góp thêm vốn điều lệ của công ty đã được thành lập.</p>
+<p>19. Hệ thống thông tin quốc gia về đăng ký doanh nghiệp bao gồm Cổng thông tin quốc gia về đăng ký doanh nghiệp, Cơ sở dữ liệu quốc gia về đăng ký doanh nghiệp, cơ sở dữ liệu liên quan và hạ tầng kỹ thuật hệ thống.</p>
+<p>20. Hồ sơ hợp lệ là hồ sơ có đầy đủ giấy tờ theo quy định của Luật này và nội dung các giấy tờ đó được kê khai đầy đủ theo quy định của pháp luật.</p>
+<p>21. Kinh doanh là việc thực hiện liên tục một, một số hoặc tất cả công đoạn của quá trình từ đầu tư, sản xuất đến tiêu thụ sản phẩm hoặc cung ứng dịch vụ trên thị trường nhằm mục đích tìm kiếm lợi nhuận.</p>
+<p>22. Người có quan hệ gia đình bao gồm: vợ, chồng, bố đẻ, mẹ đẻ, bố nuôi, mẹ nuôi, bố chồng, mẹ chồng, bố vợ, mẹ vợ, con đẻ, con nuôi, con rể, con dâu, anh ruột, chị ruột, em ruột, anh rể, em rể, chị dâu, em dâu, anh ruột của vợ, anh ruột của chồng, chị ruột của vợ, chị ruột của chồng, em ruột của vợ, em ruột của chồng.</p>
+<p>23. Người có liên quan là cá nhân, tổ chức có quan hệ trực tiếp hoặc gián tiếp với doanh nghiệp trong các trường hợp sau đây:</p>
+<p>a) Công ty mẹ, người quản lý và người đại diện theo pháp luật của công ty mẹ và người có thẩm quyền bổ nhiệm người quản lý của công ty mẹ;</p>
+<p>b) Công ty con, người quản lý và người đại diện theo pháp luật của công ty con;</p>
+<p>c) Cá nhân, tổ chức hoặc nhóm cá nhân, tổ chức có khả năng chi phối hoạt động của doanh nghiệp đó thông qua sở hữu, thâu tóm cổ phần, phần vốn góp hoặc thông qua việc ra quyết định của công ty;</p>
+<p>d) Người quản lý doanh nghiệp, người đại diện theo pháp luật, Kiểm soát viên;</p>
+<p>đ) Vợ, chồng, bố đẻ, mẹ đẻ, bố nuôi, mẹ nuôi, bố chồng, mẹ chồng, bố vợ, mẹ vợ, con đẻ, con nuôi, con rể, con dâu, anh ruột, chị ruột, em ruột, anh rể, em rể, chị dâu, em dâu của người quản lý công ty, người đại diện theo pháp luật, Kiểm soát viên, thành viên và cổ đông sở hữu phần vốn góp hay cổ phần chi phối;</p>
+<p>e) Cá nhân là người đại diện theo ủy quyền của công ty, tổ chức quy định tại các điểm a, b và c khoản này;</p>
+<p>g) Doanh nghiệp trong đó cá nhân, công ty, tổ chức quy định tại các điểm a, b, c, d, đ và e khoản này có sở hữu đến mức chi phối việc ra quyết định của công ty.</p>
+<p>24. Người quản lý doanh nghiệp là người quản lý doanh nghiệp tư nhân và người quản lý công ty, bao gồm chủ doanh nghiệp tư nhân, thành viên hợp danh, Chủ tịch Hội đồng thành viên, thành viên Hội đồng thành viên, Chủ tịch công ty, Chủ tịch Hội đồng quản trị, thành viên Hội đồng quản trị, Giám đốc hoặc Tổng giám đốc và cá nhân giữ chức danh quản lý khác theo quy định tại Điều lệ công ty.</p>
+<p>25. Người thành lập doanh nghiệp là cá nhân, tổ chức thành lập hoặc góp vốn để thành lập doanh nghiệp.</p>
+<p>26. Nhà đầu tư nước ngoài là cá nhân, tổ chức theo quy định của Luật Đầu tư.</p>
+<p>27. Phần vốn góp là tổng giá trị tài sản của một thành viên đã góp hoặc cam kết góp vào công ty trách nhiệm hữu hạn, công ty hợp danh. Tỷ lệ phần vốn góp là tỷ lệ giữa phần vốn góp của một thành viên và vốn điều lệ của công ty trách nhiệm hữu hạn, công ty hợp danh.</p>
+<p>28. Sản phẩm, dịch vụ công ích là sản phẩm, dịch vụ thiết yếu đối với đời sống kinh tế - xã hội của đất nước, địa phương hoặc cộng đồng dân cư mà Nhà nước cần bảo đảm vì lợi ích chung hoặc bảo đảm quốc phòng, an ninh và việc sản xuất, cung ứng sản phẩm, dịch vụ này theo cơ chế thị trường khó có khả năng bù đắp chi phí.</p>
+<p>29. Thành viên công ty là cá nhân, tổ chức sở hữu một phần hoặc toàn bộ vốn điều lệ của công ty trách nhiệm hữu hạn hoặc công ty hợp danh.</p>
+<p>30. Thành viên công ty hợp danh bao gồm thành viên hợp danh và thành viên góp vốn.</p>
+<p>31. Tổ chức lại doanh nghiệp là việc chia, tách, hợp nhất, sáp nhập hoặc chuyển đổi loại hình doanh nghiệp.</p>
+<p>32. Tổ chức nước ngoài là tổ chức được thành lập ở nước ngoài theo pháp luật nước ngoài.</p>
+<p>33. Vốn có quyền biểu quyết là phần vốn góp hoặc cổ phần, theo đó người sở hữu có quyền biểu quyết về những vấn đề thuộc thẩm quyền quyết định của Hội đồng thành viên hoặc Đại hội đồng cổ đông.</p>
+<p>34. Vốn điều lệ là tổng giá trị tài sản do các thành viên công ty, chủ sở hữu công ty đã góp hoặc cam kết góp khi thành lập công ty trách nhiệm hữu hạn, công ty hợp danh; là tổng mệnh giá cổ phần đã bán hoặc được đăng ký mua khi thành lập công ty cổ phần.</p>
+<p>Bổ sung</p>
+<p><strong>Điều 5. Bảo đảm của Nhà nước đối với doanh nghiệp và chủ sở hữu doanh nghiệp</strong></p>
+<p>1. Nhà nước công nhận sự tồn tại lâu dài và phát triển của các loại hình doanh nghiệp được quy định tại Luật này; bảo đảm bình đẳng trước pháp luật của các doanh nghiệp không phân biệt hình thức sở hữu và thành phần kinh tế; công nhận tính sinh lợi hợp pháp của hoạt động kinh doanh.</p>
+<p>2. Nhà nước công nhận và bảo hộ quyền sở hữu tài sản, vốn đầu tư, thu nhập, quyền và lợi ích hợp pháp khác của doanh nghiệp và chủ sở hữu doanh nghiệp.</p>
+<p>3. Tài sản và vốn đầu tư hợp pháp của doanh nghiệp và chủ sở hữu doanh nghiệp không bị quốc hữu hóa, không bị tịch thu bằng biện pháp hành chính. Trường hợp thật cần thiết, Nhà nước trưng mua hoặc trưng dụng tài sản của doanh nghiệp thì được thanh toán, bồi thường theo quy định của pháp luật về trưng mua, trưng dụng tài sản. Việc thanh toán, bồi thường phải bảo đảm lợi ích của doanh nghiệp và không phân biệt đối xử giữa các loại hình doanh nghiệp.</p>
+<p><strong>Điều 6. Tổ chức chính trị, tổ chức chính trị - xã hội và tổ chức đại diện người lao động tại cơ sở trong doanh nghiệp</strong></p>
+<p>1. Tổ chức chính trị, tổ chức chính trị - xã hội và tổ chức đại diện người lao động tại cơ sở trong doanh nghiệp hoạt động theo quy định của Hiến pháp, pháp luật và điều lệ của tổ chức.</p>
+<p>2. Doanh nghiệp có nghĩa vụ tôn trọng và không được cản trở, gây khó khăn cho việc thành lập tổ chức chính trị, tổ chức chính trị - xã hội và tổ chức đạic 
+diện người lao động tại cơ sở trong doanh nghiệp; không được cản trở, gây khó khăn cho người lao động tham gia hoạt động trong các tổ chức này.</p>
+<p><strong>Điều 7. Quyền của doanh nghiệp</strong></p>
+<p>1. Tự do kinh doanh ngành, nghề mà luật không cấm.</p>
+<p>2. Tự chủ kinh doanh và lựa chọn hình thức tổ chức kinh doanh; chủ động lựa chọn ngành, nghề, địa bàn, hình thức kinh doanh; chủ động điều chỉnh quy mô và ngành, nghề kinh doanh.</p>
+<p>3. Lựa chọn hình thức, phương thức huy động, phân bổ và sử dụng vốn.</p>
+<p>4. Tự do tìm kiếm thị trường, khách hàng và ký kết hợp đồng.</p>
+<p>5. Kinh doanh xuất khẩu, nhập khẩu.</p>
+<p>6. Tuyển dụng, thuê và sử dụng lao động theo quy định của pháp luật về lao động.</p>
+<p>7. Chủ động ứng dụng khoa học và công nghệ để nâng cao hiệu quả kinh doanh và khả năng cạnh tranh; được bảo hộ quyền sở hữu trí tuệ theo quy định của pháp luật về sở hữu trí tuệ.</p>
+<p>8. Chiếm hữu, sử dụng, định đoạt tài sản của doanh nghiệp.</p>
+<p>9. Từ chối yêu cầu của cơ quan, tổ chức, cá nhân về cung cấp nguồn lực không theo quy định của pháp luật.</p>
+<p>10. Khiếu nại, tham gia tố tụng theo quy định của pháp luật.</p>
+<p>11. Quyền khác theo quy định của pháp luật.</p>
+<p><strong>Điều 8. Nghĩa vụ của doanh nghiệp</strong></p>
+<p>1. Đáp ứng đủ điều kiện đầu tư kinh doanh khi kinh doanh ngành, nghề đầu tư kinh doanh có điều kiện; ngành, nghề tiếp cận thị trường có điều kiện đối với nhà đầu tư nước ngoài theo quy định của pháp luật và bảo đảm duy trì đủ điều kiện đó trong suốt quá trình hoạt động kinh doanh.</p>
+<p>2. Thực hiện đầy đủ, kịp thời nghĩa vụ về đăng ký doanh nghiệp, đăng ký thay đổi nội dung đăng ký doanh nghiệp, công khai thông tin về thành lập và hoạt động của doanh nghiệp, báo cáo và nghĩa vụ khác theo quy định của Luật này.</p>
+<p>3. Chịu trách nhiệm về tính trung thực, chính xác của thông tin kê khai trong hồ sơ đăng ký doanh nghiệp và các báo cáo; trường hợp phát hiện thông tin đã kê khai hoặc báo cáo thiếu chính xác, chưa đầy đủ thì phải kịp thời sửa đổi, bổ sung các thông tin đó.</p>
+<p>4. Tổ chức công tác kế toán, nộp thuế và thực hiện các nghĩa vụ tài chính khác theo quy định của pháp luật.</p>
+<p>5. Bảo đảm quyền, lợi ích hợp pháp, chính đáng của người lao động theo quy định của pháp luật; không phân biệt đối xử, xúc phạm danh dự, nhân phẩm của người lao động trong doanh nghiệp; không ngược đãi lao động, cưỡng bức lao động hoặc sử dụng lao động chưa thành niên trái pháp luật; hỗ trợ và tạo điều kiện thuận lợi cho người lao động tham gia đào tạo nâng cao trình độ, kỹ năng nghề; thực hiện các chính sách, chế độ bảo hiểm xã hội, bảo hiểm thất nghiệp, bảo hiểm y tế và bảo hiểm khác cho người lao động theo quy định của pháp luật.</p>
+<p>6. Nghĩa vụ khác theo quy định của pháp luật.</p>
+<p><strong>Điều 9. Quyền và nghĩa vụ của doanh nghiệp cung ứng sản phẩm, dịch vụ công ích</strong></p>
+<p>1. Quyền và nghĩa vụ của doanh nghiệp quy định tại Điều 7, Điều 8 và quy định khác có liên quan của Luật này.</p>
+<p>2. Được hạch toán và bù đắp chi phí theo giá do pháp luật về đấu thầu quy định hoặc thu phí sử dụng dịch vụ theo quy định của cơ quan nhà nước có thẩm quyền.</p>
+<p>3. Được bảo đảm thời hạn cung ứng sản phẩm, dịch vụ thích hợp để thu hồi vốn đầu tư và có lãi hợp lý.</p>
+<p>4. Cung ứng sản phẩm, dịch vụ đủ số lượng, đúng chất lượng và thời hạn đã cam kết theo giá hoặc phí do cơ quan nhà nước có thẩm quyền quy định.</p>
+<p>5. Bảo đảm các điều kiện công bằng và thuận lợi cho khách hàng.</p>
+<p>6. Chịu trách nhiệm trước pháp luật và khách hàng về số lượng, chất lượng, điều kiện cung ứng và giá, phí sản phẩm, dịch vụ cung ứng.</p>
+<p><strong>Điều 10. Tiêu chí, quyền và nghĩa vụ của doanh nghiệp xã hội</strong></p>
+<p>1. Doanh nghiệp xã hội phải đáp ứng các tiêu chí sau đây:</p>
+<p>a) Là doanh nghiệp được đăng ký thành lập theo quy định của Luật này;</p>
+<p>b) Mục tiêu hoạt động nhằm giải quyết vấn đề xã hội, môi trường vì lợi ích cộng đồng;</p>
+<p>c) Sử dụng ít nhất 51% tổng lợi nhuận sau thuế hằng năm của doanh nghiệp để tái đầu tư nhằm thực hiện mục tiêu đã đăng ký.</p>
+<p>2. Ngoài quyền và nghĩa vụ của doanh nghiệp theo quy định của Luật này, doanh nghiệp xã hội có quyền và nghĩa vụ sau đây:</p>
+<p>a) Chủ sở hữu, người quản lý doanh nghiệp xã hội được xem xét, tạo thuận lợi và hỗ trợ trong việc cấp giấy phép, chứng chỉ và giấy chứng nhận có liên quan theo quy định của pháp luật;</p>
+<p>b) Được huy động, nhận tài trợ từ cá nhân, doanh nghiệp, tổ chức phi chính phủ và tổ chức khác của Việt Nam, nước ngoài để bù đắp chi phí quản lý, chi phí hoạt động của doanh nghiệp;</p>
+<p>c) Duy trì mục tiêu hoạt động và điều kiện quy định tại điểm b và điểm c khoản 1 Điều này trong suốt quá trình hoạt động;</p>
+<p>d) Không được sử dụng các khoản tài trợ huy động được cho mục đích khác ngoài bù đắp chi phí quản lý và chi phí hoạt động để giải quyết vấn đề xã hội, môi trường mà doanh nghiệp đã đăng ký;</p>
+<p>đ) Trường hợp được nhận các ưu đãi, hỗ trợ, doanh nghiệp xã hội phải định kỳ hằng năm báo cáo cơ quan có thẩm quyền về tình hình hoạt động của doanh nghiệp.</p>
+<p>3. Doanh nghiệp xã hội phải thông báo với cơ quan có thẩm quyền khi chấm dứt thực hiện mục tiêu xã hội, môi trường hoặc không sử dụng lợi nhuận để tái đầu tư theo quy định tại điểm b và điểm c khoản 1 Điều này.</p>
+<p>4. Nhà nước có chính sách khuyến khích, hỗ trợ và thúc đẩy phát triển doanh nghiệp xã hội.</p>
+<p>5. Chính phủ quy định chi tiết Điều này.</p>
+        `
+      },
+      { 
+        id: 4, 
+        title: "Luật Đất đai 2024", 
+        content: "Luật Đất đai 2024 quy định về chế độ sở hữu toàn dân đối với đất đai, quyền và nghĩa vụ của người sử dụng đất...",
+        fullContent: `
+          <h3>Chương I: QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định về chế độ sở hữu đất đai, quyền hạn và trách nhiệm của Nhà nước đại diện chủ sở hữu toàn dân về đất đai và thống nhất quản lý về đất đai, chế độ quản lý và sử dụng đất đai, quyền và nghĩa vụ của công dân, người sử dụng đất đối với đất đai thuộc lãnh thổ của nước Cộng hòa xã hội chủ nghĩa Việt Nam.</p>
+
+        `
+      },
+      { 
+        id: 5, 
+        title: "Luật Việc làm 2013",
+        content: "Luật Việc làm 2013 quy định về chính sách hỗ trợ tạo việc làm, thông tin thị trường lao động, bảo hiểm thất nghiệp...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định chính sách hỗ trợ tạo việc làm, thông tin thị trường lao động, đánh giá, cấp chứng chỉ kỹ năng nghề quốc gia, tổ chức và hoạt động dịch vụ việc làm, bảo hiểm thất nghiệp.</p>
+          <p><strong>Điều 2. Đối tượng áp dụng</strong></p>
+          <p>1. Người lao động Việt Nam, người học nghề, tập nghề.</p>
+          <p>2. Người sử dụng lao động.</p>
+          <p>3. Cơ quan, tổ chức, cá nhân khác có liên quan đến việc làm.</p>
+        `
+      },
+    
+      { 
+        id: 6, 
+        title: "Bộ luật Hình sự 2015", 
+        content: "Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017) quy định về tội phạm và hình phạt...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Nhiệm vụ của Bộ luật hình sự</strong></p>
+          <p>Bộ luật hình sự có nhiệm vụ bảo vệ chủ quyền quốc gia, an ninh của đất nước, bảo vệ chế độ xã hội chủ nghĩa, quyền con người, quyền công dân, bảo vệ lợi ích của Nhà nước, tổ chức...</p>
+          <p><strong>Điều 2. Cơ sở của việc truy cứu trách nhiệm hình sự</strong></p>
+          <p>1. Chỉ người nào phạm một tội đã được Bộ luật hình sự quy định mới phải chịu trách nhiệm hình sự.</p>
+          <p>2. Chỉ pháp nhân thương mại nào phạm một tội đã được quy định tại Điều 76 của Bộ luật này mới phải chịu trách nhiệm hình sự.</p>
+        `
+      },
+      { 
+        id: 7, 
+        title: "Luật Hôn nhân và Gia đình 2014", 
+        content: "Luật Hôn nhân và Gia đình 2014 quy định chế độ hôn nhân và gia đình; chuẩn mực pháp lý cho cách ứng xử...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định chế độ hôn nhân và gia đình; chuẩn mực pháp lý cho cách ứng xử của các thành viên gia đình; trách nhiệm của cá nhân, tổ chức, Nhà nước và xã hội trong việc xây dựng, củng cố chế độ hôn nhân và gia đình.</p>
+          <p><strong>Điều 2. Những nguyên tắc cơ bản của chế độ hôn nhân và gia đình</strong></p>
+          <p>1. Hôn nhân tự nguyện, tiến bộ, một vợ một chồng, vợ chồng bình đẳng.</p>
+        `
+      },
+      { 
+        id: 8, 
+        title: "Luật Giao thông đường bộ 2008", 
+        content: "Luật Giao thông đường bộ 2008 quy định về quy tắc giao thông đường bộ; kết cấu hạ tầng giao thông...",
+        fullContent: `
+          <h3>Chương II: QUY TẮC GIAO THÔNG ĐƯỜNG BỘ</h3>
+          <p><strong>Điều 9. Quy tắc chung</strong></p>
+          <p>1. Người tham gia giao thông phải đi bên phải theo chiều đi của mình, đi đúng làn đường, phần đường quy định và phải chấp hành hệ thống báo hiệu đường bộ.</p>
+          <p><strong>Điều 10. Hệ thống báo hiệu đường bộ</strong></p>
+          <p>1. Hệ thống báo hiệu đường bộ gồm hiệu lệnh của người điều khiển giao thông; tín hiệu đèn giao thông, biển báo hiệu, vạch kẻ đường, cọc tiêu hoặc tường bảo vệ, rào chắn.</p>
+        `
+      },
+      { 
+        id: 9, 
+        title: "Luật Cư trú 2020", 
+        content: "Luật Cư trú 2020 quy định về việc thực hiện quyền tự do cư trú của công dân Việt Nam trên lãnh thổ...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định về việc thực hiện quyền tự do cư trú của công dân Việt Nam trên lãnh thổ nước Cộng hòa xã hội chủ nghĩa Việt Nam; việc đăng ký, quản lý cư trú; quyền, nghĩa vụ, trách nhiệm của công dân, cơ quan, tổ chức về đăng ký, quản lý cư trú.</p>
+          <p><strong>Điều 3. Nguyên tắc cư trú và quản lý cư trú</strong></p>
+          <p>1. Tuân thủ Hiến pháp và pháp luật.</p>
+          <p>2. Bảo đảm hài hòa quyền, lợi ích hợp pháp của công dân, lợi ích của Nhà nước, cộng đồng và xã hội.</p>
+        `
+      },
+      { 
+        id: 10, 
+        title: "Luật Thuế thu nhập cá nhân 2007", 
+        content: "Luật Thuế thu nhập cá nhân 2007 quy định về đối tượng nộp thuế, thu nhập chịu thuế...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định về đối tượng nộp thuế, thu nhập chịu thuế, thu nhập được miễn thuế, giảm thuế và căn cứ tính thuế thu nhập cá nhân.</p>
+          <p><strong>Điều 2. Đối tượng nộp thuế</strong></p>
+          <p>1. Đối tượng nộp thuế thu nhập cá nhân là cá nhân cư trú có thu nhập chịu thuế quy định tại Điều 3 của Luật này phát sinh trong và ngoài lãnh thổ Việt Nam và cá nhân không cư trú có thu nhập chịu thuế quy định tại Điều 3 của Luật này phát sinh trong lãnh thổ Việt Nam.</p>
+        `
+      },
+    
+      {
+        id: 11,
+        title: "Luật Trẻ em 2016",
+        content: "Luật Trẻ em 2016 quy định về quyền và bổn phận của trẻ em; nguyên tắc, biện pháp bảo đảm thực hiện quyền trẻ em...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Trẻ em</strong></p>
+          <p>Trẻ em là người dưới 16 tuổi</p>
+          <p><strong>Điều 2. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định về quyền, bổn phận của trẻ em; nguyên tắc, biện pháp bảo đảm thực hiện quyền trẻ em; trách nhiệm của cơ quan, tổ chức, cơ sở giáo dục, gia đình, cá nhân trong việc thực hiện quyền và bổn phận của trẻ em.</p>
+          <p><strong>Điều 3. Đối tượng áp dụng</strong></p>
+          <p>Cơ quan nhà nước, tổ chức chính trị, tổ chức chính trị - xã hội, tổ chức chính trị xã hội - nghề nghiệp, tổ chức xã hội, tổ chức xã hội - nghề nghiệp, tổ chức kinh tế, đơn vị sự nghiệp, đơn vị vũ trang nhân dân, cơ sở giáo dục, gia đình, công dân Việt Nam; cơ quan, tổ chức quốc tế, tổ chức nước ngoài hoạt động trên lãnh thổ Việt Nam, cá nhân là người nước ngoài cư trú tại Việt Nam (sau đây gọi chung là cơ quan, tổ chức, cơ sở giáo dục, gia đình, cá nhân).</p>
+          <p><strong>Điều 4. Giải thích từ ngữ</strong></p>
+          <p>1. Bảo vệ trẻ em là việc thực hiện các biện pháp phù hợp để bảo đảm trẻ em được sống an toàn, lành mạnh; phòng ngừa, ngăn chặn và xử lý các hành vi xâm hại trẻ em; trợ giúp trẻ em có hoàn cảnh đặc biệt.</p>
+          <p>2. Phát triển toàn diện của trẻ em là sự phát triển đồng thời cả về thể chất, trí tuệ, tinh thần, đạo đức và mối quan hệ xã hội của trẻ em.</p>
+          <p>3. Chăm sóc thay thế là việc tổ chức, gia đình, cá nhân nhận trẻ em về chăm sóc, nuôi dưỡng khi trẻ em không còn cha mẹ; trẻ em không được hoặc không thể sống cùng cha đẻ, mẹ đẻ; trẻ em bị ảnh hưởng bởi thiên tai, thảm họa, xung đột vũ trang nhằm bảo đảm sự an toàn và lợi ích tốt nhất của trẻ em.</p>
+          <p>4. Người chăm sóc trẻ em là người đảm nhận nhiệm vụ chăm sóc trẻ em, bao gồm người giám hộ của trẻ em; người nhận chăm sóc thay thế hoặc người được giao trách nhiệm cùng với cha, mẹ của trẻ em cấp dưỡng, chăm sóc, bảo vệ trẻ em.</p>
+          <p>5. Xâm hại trẻ em là hành vi gây tổn hại về thể chất, tình cảm, tâm lý, danh dự, nhân phẩm của trẻ em dưới các hình thức bạo lực, bóc lột, xâm hại tình dục, mua bán, bỏ rơi, bỏ mặc trẻ em và các hình thức gây tổn hại khác.</p>
+          <p>6. Bạo lực trẻ em là hành vi hành hạ, ngược đãi, đánh đập; xâm hại thân thể, sức khỏe; lăng mạ, xúc phạm danh dự, nhân phẩm; cô lập, xua đuổi và các hành vi cố ý khác gây tổn hại về thể chất, tinh thần của trẻ em.</p>
+          <p>7. Bóc lột trẻ em là hành vi bắt trẻ em lao động trái quy định của pháp luật về lao động; trình diễn hoặc sản xuất sản phẩm khiêu dâm; tổ chức, hỗ trợ hoạt động du lịch nhằm mục đích xâm hại tình dục trẻ em; cho, nhận hoặc cung cấp trẻ em để hoạt động mại dâm và các hành vi khác sử dụng trẻ em để trục lợi.</p>
+          <p>8. Xâm hại tình dục trẻ em là việc dùng vũ lực, đe dọa dùng vũ lực, ép buộc, lôi kéo, dụ dỗ trẻ em tham gia vào các hành vi liên quan đến tình dục, bao gồm hiếp dâm, cưỡng dâm, giao cấu, dâm ô với trẻ em và sử dụng trẻ em vào mục đích mại dâm, khiêu dâm dưới mọi hình thức.</p>
+          <p>9. Bỏ rơi, bỏ mặc trẻ em là hành vi của cha, mẹ, người chăm sóc trẻ em không thực hiện hoặc thực hiện không đầy đủ nghĩa vụ, trách nhiệm của mình trong việc chăm sóc, nuôi dưỡng trẻ em</p>
+          <p>10. Trẻ em có hoàn cảnh đặc biệt là trẻ em không đủ Điều kiện thực hiện được quyền sống, quyền được bảo vệ, quyền được chăm sóc, nuôi dưỡng, quyền học tập, cần có sự hỗ trợ, can thiệp đặc biệt của Nhà nước, gia đình và xã hội để được an toàn, hòa nhập gia đình, cộng đồng</p>
+          <p>11. Giám sát việc thực hiện quyền trẻ em theo ý kiến, nguyện vọng của trẻ em là việc xem xét, đánh giá hoạt động của các cơ quan, tổ chức, cá nhân liên quan về trách nhiệm bảo đảm thực hiện quyền trẻ em và giải quyết các ý kiến, kiến nghị của trẻ em, bảo đảm lợi ích tốt nhất của trẻ em.</p>
+          <p><strong>Điều 5. Nguyên tắc bảo đảm thực hiện quyền và bổn phận của trẻ em</strong></p>
+          <p>1. Bảo đảm để trẻ em thực hiện được đầy đủ quyền và bổn phận của mình.</p>
+          <p>2. Không phân biệt đối xử với trẻ em</p>
+          <p>3. Bảo đảm lợi ích tốt nhất của trẻ em trong các quyết định liên quan đến trẻ em.</p>
+          <p>4. Tôn trọng, lắng nghe, xem xét, phản hồi ý kiến, nguyện vọng của trẻ em.</p>
+          <p>5. Khi xây dựng chính sách, pháp luật tác động đến trẻ em, phải xem xét ý kiến của trẻ em và của các cơ quan, tổ chức có liên quan; bảo đảm lồng ghép các mục tiêu, chỉ tiêu về trẻ em trong quy hoạch, kế hoạch phát triển kinh tế - xã hội quốc gia, ngành và địa phương.</p>
+          <p><strong>Điều 6. Các hành vi bị nghiêm cấm</strong></p>
+          <p>1. Tước đoạt quyền sống của trẻ em.</p>
+          <p>2. Bỏ rơi, bỏ mặc, mua bán, bắt cóc, đánh tráo, chiếm đoạt trẻ em</p>
+          <p>3. Xâm hại tình dục, bạo lực, lạm dụng, bóc lột trẻ em.</p>
+          <p>4. Tổ chức, hỗ trợ, xúi giục, ép buộc trẻ em tảo hôn.</p>
+          <p>5. Sử dụng, rủ rê, xúi giục, kích động, lợi dụng, lôi kéo, dụ dỗ, ép buộc trẻ em thực hiện hành vi vi phạm pháp luật, xúc phạm danh dự, nhân phẩm người khác.</p>
+          <p>6. Cản trở trẻ em thực hiện quyền và bổn phận của mình.</p>
+          <p>7. Không cung cấp hoặc che giấu, ngăn cản việc cung cấp thông tin về trẻ em bị xâm hại hoặc trẻ em có nguy cơ bị bóc lột, bị bạo lực cho gia đình, cơ sở giáo dục, cơ quan, cá nhân có thẩm quyền.</p>
+          <p>8. Kỳ thị, phân biệt đối xử với trẻ em vì đặc Điểm cá nhân, hoàn cảnh gia đình, giới tính, dân tộc, quốc tịch, tín ngưỡng, tôn giáo của trẻ em.</p>
+          <p>9. Bán cho trẻ em hoặc cho trẻ em sử dụng rượu, bia, thuốc lá và chất gây nghiện, chất kích thích khác, thực phẩm không bảo đảm an toàn, có hại cho trẻ em.</p>
+          <p>10. Cung cấp dịch vụ Internet và các dịch vụ khác; sản xuất, sao chép, lưu hành, vận hành, phát tán, sở hữu, vận chuyển, tàng trữ, kinh doanh xuất bản phẩm, đồ chơi, trò chơi và những sản phẩm khác phục vụ đối tượng trẻ em nhưng có nội dung ảnh hưởng đến sự phát triển lành mạnh của trẻ em.</p>
+          <p>11. Công bố, tiết lộ thông tin về đời sống riêng tư, bí mật cá nhân của trẻ em mà không được sự đồng ý của trẻ em từ đủ 07 tuổi trở lên và của cha, mẹ, người giám hộ của trẻ em.</p>
+          <p>12. Lợi dụng việc nhận chăm sóc thay thế trẻ em để xâm hại trẻ em; lợi dụng chế độ, chính sách của Nhà nước và sự hỗ trợ, giúp đỡ của tổ chức, cá nhân dành cho trẻ em để trục lợi.</p>
+          <p>13. Đặt cơ sở dịch vụ, cơ sở sản xuất, kho chứa hàng hóa gây ô nhiễm môi trường, độc hại, có nguy cơ trực tiếp phát sinh cháy, nổ gần cơ sở cung cấp dịch vụ bảo vệ trẻ em, cơ sở giáo dục, y tế, văn hoá, Điểm vui chơi, giải trí của trẻ em hoặc đặt cơ sở cung cấp dịch vụ bảo vệ trẻ em, cơ sở giáo dục, y tế, văn hóa, Điểm vui chơi, giải trí của trẻ em gần cơ sở dịch vụ, cơ sở sản xuất, kho chứa hàng hóa gây ô nhiễm môi trường, độc hại, có nguy cơ trực tiếp phát sinh cháy, nổ.</p>
+          <p><14. Lấn chiếm, sử dụng cơ sở hạ tầng dành cho việc học tập, vui chơi, giải trí và hoạt động dịch vụ bảo vệ trẻ em sai mục đích hoặc trái quy định của pháp luật./p>
+          <p>15. Từ chối, không thực hiện hoặc thực hiện không đầy đủ, không kịp thời việc hỗ trợ, can thiệp, điều trị trẻ em có nguy cơ hoặc đang trong tình trạng nguy hiểm, bị tổn hại thân thể, danh dự, nhân phẩm.</p>
+          <p><strong>Điều 7. Nguồn lực bảo đảm thực hiện quyền trẻ em và bảo vệ trẻ em</strong></p>
+          <p>1. Nhà nước bảo đảm nguồn lực thực hiện mục tiêu, chỉ tiêu về trẻ em trong quy hoạch, kế hoạch phát triển kinh tế - xã hội quốc gia, ngành và địa phương; ưu tiên bố trí nguồn lực để bảo vệ trẻ em, bảo đảm thực hiện quyền trẻ em.</p>
+          <p>2. Nguồn tài chính thực hiện quyền trẻ em bao gồm ngân sách nhà nước; ủng hộ của cơ quan, tổ chức, gia đình, cá nhân trong nước, nước ngoài; nguồn thu từ hoạt động cung cấp dịch vụ; viện trợ quốc tế và các nguồn thu hợp pháp khác.</p>
+          <p>3. Nhà nước có giải pháp về nhân lực và bảo đảm Điều kiện cho việc thực hiện quyền trẻ em; phát triển mạng lưới người được giao làm công tác bảo vệ trẻ em các cấp, ưu tiên bố trí người làm công tác bảo vệ trẻ em cấp xã và vận động nguồn lực để phát triển mạng lưới cộng tác viên bảo vệ trẻ em tại thôn, làng, ấp, bản, buôn, phum, sóc, tổ dân phố, khu phố, khóm.</p>
+          <p><strong>Điều 8. Nội dung quản lý nhà nước về trẻ em</strong></p>
+          <p>1. Trình cơ quan nhà nước có thẩm quyền ban hành hoặc ban hành theo thẩm quyền văn bản quy phạm pháp luật và chỉ đạo, tổ chức thực hiện văn bản quy phạm pháp luật về trẻ em.</p>
+          <p>2. Xây dựng và tổ chức thực hiện chiến lược, chính sách, mục tiêu quốc gia về trẻ em.</p>
+          <p>3. Hướng dẫn cơ quan, tổ chức, cơ sở giáo dục, gia đình, cá nhân về biện pháp, quy trình, tiêu chuẩn bảo đảm thực hiện quyền trẻ em theo quy định của pháp luật.</p>
+          <p>4. Tuyên truyền, giáo dục pháp luật về trẻ em; truyền thông, phổ biến kiến thức, kỹ năng và vận động xã hội thực hiện quyền trẻ em.</p>
+          <p>5. Xây dựng, đào tạo, bồi dưỡng đội ngũ cán bộ, công chức, viên chức, người được giao làm công tác bảo vệ trẻ em, người chăm sóc trẻ em và mạng lưới cộng tác viên bảo vệ trẻ em thực hiện quyền của trẻ em.</p>
+          <p>6. Thanh tra, kiểm tra việc thực hiện pháp luật về trẻ em; giải quyết khiếu nại, tố cáo và xử lý vi phạm pháp luật về trẻ em; giải quyết, đôn đốc việc giải quyết ý kiến, kiến nghị của trẻ em, người giám hộ và tổ chức đại diện tiếng nói, nguyện vọng của trẻ em.</p>
+          <p>7. Thực hiện công tác thống kê, thông tin, báo cáo về tình hình trẻ em và việc thực hiện pháp luật về trẻ em cho cơ quan nhà nước có thẩm quyền.</p>
+          <p>8. Hợp tác quốc tế về thực hiện quyền trẻ em.</p>
+          <p><strong>Điều 9. Trách nhiệm phối hợp trong việc thực hiện quyền và bổn phận của trẻ em</strong></p>
+          <p>1. Bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ phối hợp với cơ quan quản lý nhà nước về trẻ em và cơ quan, tổ chức liên quan thực hiện công tác thanh tra, kiểm tra, giải quyết kiến nghị, khiếu nại, tố cáo và xử lý vi phạm pháp luật về trẻ em.</p>
+          <p>2. Cơ quan, tổ chức, cơ sở giáo dục, gia đình, cá nhân có trách nhiệm bảo đảm thực hiện quyền và bổn phận của trẻ em; hỗ trợ, tạo Điều kiện để trẻ em thực hiện quyền và bổn phận của mình theo quy định của pháp luật; phối hợp, trao đổi thông tin trong quá trình thực hiện.</p>
+          <p>3. Tổ chức chính trị - xã hội, tổ chức xã hội có trách nhiệm phối hợp với cơ quan quản lý nhà nước về trẻ em trong quá trình thực hiện nhiệm vụ liên quan đến trẻ em.</p>
+          <p><strong>Điều 10. Trẻ em có hoàn cảnh đặc biệt</strong></p>
+          <p>a) Trẻ em mồ côi cả cha và mẹ;</p>
+          <p>b) Trẻ em bị bỏ rơi;</p>
+          <p>c) Trẻ em không nơi nương tựa;</p>
+          <p>d) Trẻ em khuyết tật;</p>
+          <p>đ) Trẻ em nhiễm HIV/AIDS;</p>
+          <p>e) Trẻ em vi phạm pháp luật;</p>
+          <p>g) Trẻ em nghiện ma túy;</p>
+          <p>h) Trẻ em phải bỏ học kiếm sống chưa hoàn thành phổ cập giáo dục trung học cơ sở;</p>
+          <p>i) Trẻ em bị tổn hại nghiêm trọng về thể chất và tinh thần do bị bạo lực;</p>
+          <p>k) Trẻ em bị bóc lột;</p>
+          <p>l) Trẻ em bị xâm hại tình dục;</p>
+          <p>m) Trẻ em bị mua bán;</p>
+          <p>n) Trẻ em mắc bệnh hiểm nghèo hoặc bệnh phải điều trị dài ngày thuộc hộ nghèo hoặc hộ cận nghèo;</p>
+          <p>o) Trẻ em di cư, trẻ em lánh nạn, tị nạn chưa xác định được cha mẹ hoặc không có người chăm sóc.</p>
+          <p>2. Chính phủ quy định chi tiết các nhóm trẻ em có hoàn cảnh đặc biệt và chính sách hỗ trợ phù hợp đối với từng nhóm trẻ em có hoàn cảnh đặc biệt.</p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+        `
+      },
+      {
+        id: 12,
+        title: "Luật Giáo dục 2019",
+        content: "Luật Giáo dục 2019 quy định về hệ thống giáo dục quốc dân; cơ sở giáo dục, nhà giáo, người học...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định về hệ thống giáo dục quốc dân; cơ sở giáo dục, nhà giáo, người học; quản lý nhà nước về giáo dục; quyền và trách nhiệm của cơ quan, tổ chức, cá nhân tham gia hoạt động giáo dục.</p>
+          <p><strong>Điều 2. Mục tiêu giáo dục</strong></p>
+          <p>Mục tiêu giáo dục nhằm phát triển toàn diện con người Việt Nam có đạo đức, tri thức, văn hóa, sức khỏe, thẩm mỹ và nghề nghiệp; có phẩm chất, năng lực và ý thức công dân; có lòng yêu nước, tinh thần dân tộc, trung thành với lý tưởng độc lập dân tộc và chủ nghĩa xã hội; phát huy tiềm năng, khả năng sáng tạo của mỗi cá nhân; nâng cao dân trí, phát triển nguồn nhân lực, bồi dưỡng nhân tài, đáp ứng yêu cầu của sự nghiệp xây dựng, bảo vệ Tổ quốc và hội nhập quốc tế.</p>
+          <p><strong>Điều 3. Tính chất, nguyên lý giáo dục</strong></p>
+          <p>1. Nền giáo dục Việt Nam là nền giáo dục xã hội chủ nghĩa có tính nhân dân, dân tộc, khoa học, hiện đại, lấy chủ nghĩa Mác - Lê nin và tư tưởng Hồ Chí Minh làm nền tảng<p/>
+          <p>2. Hoạt động giáo dục được thực hiện theo nguyên lý học đi đôi với hành, lý luận gắn liền với thực tiễn, giáo dục nhà trường kết hợp với giáo dục gia đình và giáo dục xã hội.</p>
+          <p><strong>Điều 4. Phát triển giáo dục</strong></p>
+          <p>1. Phát triển giáo dục là quốc sách hàng đầu.</p>
+          <p>2. Phát triển giáo dục phải gắn với nhu cầu phát triển kinh tế - xã hội, tiến bộ khoa học, công nghệ, củng cố quốc phòng, an ninh; thực hiện chuẩn hóa, hiện đại hóa, xã hội hóa; bảo đảm cân đối cơ cấu ngành nghề, trình độ, nguồn nhân lực và phù hợp vùng miền; mở rộng quy mô trên cơ sở bảo đảm chất lượng và hiệu quả; kết hợp giữa đào tạo và sử dụng.</p>
+          <p>3. Phát triển hệ thống giáo dục mở, xây dựng xã hội học tập nhằm tạo cơ hội để mọi người được tiếp cận giáo dục, được học tập ở mọi trình độ, mọi hình thức, học tập suốt đời.</p>
+          <p><strong>Điều 5. Giải thích từ ngữ</strong></p>
+          <p>1. Giáo dục chính quy là giáo dục theo khóa học trong cơ sở giáo dục để thực hiện một chương trình giáo dục nhất định, được thiết lập theo mục tiêu của các cấp học, trình độ đào tạo và được cấp văn bằng của hệ thống giáo dục quốc dân</p>
+          <p>2. Giáo dục thường xuyên là giáo dục để thực hiện một chương trình giáo dục nhất định, được tổ chức linh hoạt về hình thức thực hiện chương trình, thời gian, phương pháp, địa điểm, đáp ứng nhu cầu học tập suốt đời của người học.</p>
+          <p>3. Kiểm định chất lượng giáo dục là hoạt động đánh giá, công nhận cơ sở giáo dục hoặc chương trình đào tạo đạt tiêu chuẩn chất lượng giáo dục do cơ quan, tổ chức có thẩm quyền ban hành.</p>
+          <p>4. Niên chế là hình thức tổ chức quá trình giáo dục, đào tạo theo năm học.</p>
+          <p>5. Tín chỉ là đơn vị dùng để đo lường khối lượng kiến thức, kỹ năng và kết quả học tập đã tích lũy được trong một khoảng thời gian nhất định.</p>
+          <p>6. Mô-đun là đơn vị học tập được tích hợp giữa kiến thức, kỹ năng và thái độ một cách hoàn chỉnh nhằm giúp cho người học có năng lực thực hiện trọn vẹn một hoặc một số công việc của một nghề.</p>
+          <p>7. Chuẩn đầu ra là yêu cầu cần đạt về phẩm chất và năng lực của người học sau khi hoàn thành một chương trình giáo dục.</p>
+          <p>8. Phổ cập giáo dục là quá trình tổ chức hoạt động giáo dục để mọi công dân trong độ tuổi đều được học tập và đạt đến trình độ học vấn nhất định theo quy định của pháp luật.</p>
+          <p>9. Giáo dục bắt buộc là giáo dục mà mọi công dân trong độ tuổi quy định bắt buộc phải học tập để đạt được trình độ học vấn tối thiểu theo quy định của pháp luật và được Nhà nước bảo đảm điều kiện để thực hiện.</p>
+          <p>10. Khối lượng kiến thức văn hóa trung học phổ thông là kiến thức, kỹ năng cơ bản, cốt lõi trong chương trình giáo dục trung học phổ thông mà người học phải tích lũy để có thể tiếp tục học trình độ giáo dục nghề nghiệp cao hơn.</p>
+          <p>11. Nhà đầu tư là tổ chức, cá nhân thực hiện hoạt động đầu tư trong lĩnh vực giáo dục bằng nguồn vốn ngoài ngân sách nhà nước gồm nhà đầu tư trong nước và nhà đầu tư nước ngoài.</p>
+          <p>12. Cơ sở giáo dục là tổ chức thực hiện hoạt động giáo dục trong hệ thống giáo dục quốc dân gồm nhà trường và cơ sở giáo dục khác.</p>
+          <p><strong>Điều 6. Hệ thống giáo dục quốc dân</strong></p>
+          <p>1. Hệ thống giáo dục quốc dân là hệ thống giáo dục mở, liên thông gồm giáo dục chính quy và giáo dục thường xuyên.</p>
+          <p>2. Cấp học, trình độ đào tạo của hệ thống giáo dục quốc dân bao gồm</p>
+          <p>a) Giáo dục mầm non gồm giáo dục nhà trẻ và giáo dục mẫu giáo;</p>
+          <p>b) Giáo dục phổ thông gồm giáo dục tiểu học, giáo dục trung học cơ sở và giáo dục trung học phổ thông;</p>
+          <p>c) Giáo dục nghề nghiệp đào tạo trình độ sơ cấp, trình độ trung cấp, trình độ cao đẳng và các chương trình đào tạo nghề nghiệp khác;</p>
+          <p>d) Giáo dục đại học đào tạo trình độ đại học, trình độ thạc sĩ và trình độ tiến sĩ.</p>
+          <p>3. Thủ tướng Chính phủ quyết định phê duyệt Khung cơ cấu hệ thống giáo dục quốc dân và Khung trình độ quốc gia Việt Nam; quy định thời gian đào tạo, tiêu chuẩn cho từng trình độ đào tạo, khối lượng học tập tối thiểu đối với trình độ của giáo dục nghề nghiệp, giáo dục đại học.</p>
+          <p>4. Bộ trưởng Bộ Giáo dục và Đào tạo, Bộ trưởng Bộ Lao động - Thương binh và Xã hội, trong phạm vi nhiệm vụ, quyền hạn của mình, quy định ngưỡng đầu vào trình độ cao đẳng, trình độ đại học thuộc ngành đào tạo giáo viên và ngành thuộc lĩnh vực sức khỏe.</p>
+          <p><strong>Điều 7. Yêu cầu về nội dung, phương pháp giáo dục</strong></p>
+          <p>1. Chương trình giáo dục thể hiện mục tiêu giáo dục; quy định chuẩn kiến thức, kỹ năng, yêu cầu cần đạt về phẩm chất và năng lực của người học; phạm vi và cấu trúc nội dung giáo dục; phương pháp và hình thức tổ chức hoạt động giáo dục; cách thức đánh giá kết quả giáo dục đối với các môn học ở mỗi lớp học, mỗi cấp học hoặc các môn học, mô-đun, ngành học đối với từng trình độ đào tạo.</p>
+          <p>2. Chương trình giáo dục phải bảo đảm tính khoa học và thực tiễn; kế thừa, liên thông giữa các cấp học, trình độ đào tạo; tạo điều kiện cho phân luồng, chuyển đổi giữa các trình độ đào tạo, ngành đào tạo và hình thức giáo dục trong hệ thống giáo dục quốc dân để địa phương và cơ sở giáo dục chủ động triển khai kế hoạch giáo dục phù hợp; đáp ứng mục tiêu bình đẳng giới, yêu cầu hội nhập quốc tế. Chương trình giáo dục là cơ sở bảo đảm chất lượng giáo dục toàn diện.</p>
+          <p>3. Chuẩn kiến thức, kỹ năng, yêu cầu cần đạt về phẩm chất và năng lực người học quy định trong chương trình giáo dục phải được cụ thể hóa thành sách giáo khoa đối với giáo dục phổ thông; giáo trình và tài liệu giảng dạy đối với giáo dục nghề nghiệp, giáo dục đại học. Sách giáo khoa, giáo trình và tài liệu giảng dạy phải đáp ứng yêu cầu về phương pháp giáo dục.</p>
+          <p>4. Chương trình giáo dục được tổ chức thực hiện theo năm học đối với giáo dục mầm non và giáo dục phổ thông; theo niên chế hoặc theo phương thức tích lũy mô-đun hoặc tín chỉ hoặc kết hợp giữa tín chỉ và niên chế đối với giáo dục nghề nghiệp, giáo dục đại học.</p>
+          <p>5. Bộ trưởng Bộ Giáo dục và Đào tạo, Bộ trưởng Bộ Lao động - Thương binh và Xã hội, trong phạm vi nhiệm vụ, quyền hạn của mình, quy định việc thực hiện chương trình giáo dục và việc công nhận về giá trị chuyển đổi kết quả học tập trong đào tạo các trình độ của giáo dục đại học, giáo dục nghề nghiệp quy định tại Điều này.</p>
+          <p><strong>Điều 9. Hướng nghiệp và phân luồng trong giáo dục</strong></p>
+          <p>1. Hướng nghiệp trong giáo dục là hệ thống các biện pháp tiến hành trong và ngoài cơ sở giáo dục để giúp học sinh có kiến thức về nghề nghiệp, khả năng lựa chọn nghề nghiệp trên cơ sở kết hợp nguyện vọng, sở trường của cá nhân với nhu cầu sử dụng lao động của xã hội</p>
+          <p>2. Phân luồng trong giáo dục là biện pháp tổ chức hoạt động giáo dục trên cơ sở thực hiện hướng nghiệp trong giáo dục, tạo điều kiện để học sinh tốt nghiệp trung học cơ sở, trung học phổ thông tiếp tục học ở cấp học, trình độ cao hơn hoặc theo học giáo dục nghề nghiệp hoặc tham gia lao động phù hợp với năng lực, điều kiện cụ thể của cá nhân và nhu cầu xã hội, góp phần điều tiết cơ cấu ngành nghề của lực lượng lao động phù hợp với yêu cầu phát triển của đất nước</p>
+          <p>3. Chính phủ quy định chi tiết hướng nghiệp và phân luồng trong giáo dục theo từng giai đoạn phù hợp với nhu cầu phát triển kinh tế - xã hội.</p>
+          <p><strong></strong></p>
+          <p>Điều 10. Liên thông trong giáo dục</p>
+          <p>1. Liên thông trong giáo dục là việc sử dụng kết quả học tập đã có để học tiếp ở các cấp học, trình độ khác cùng ngành, nghề đào tạo hoặc khi chuyển sang ngành, nghề đào tạo, hình thức giáo dục và trình độ đào tạo khác phù hợp với yêu cầu nội dung tương ứng, bảo đảm liên thông giữa các cấp học, trình độ đào tạo trong giáo dục phổ thông, giáo dục nghề nghiệp và giáo dục đại học.</p>
+          <p>2. Việc liên thông trong giáo dục phải đáp ứng các điều kiện bảo đảm chất lượng. Chương trình giáo dục được thiết kế theo hướng kế thừa, tích hợp kiến thức và kỹ năng dựa trên chuẩn đầu ra của từng bậc trình độ đào tạo trong Khung trình độ quốc gia Việt Nam. Người học không phải học lại kiến thức và kỹ năng đã tích lũy ở các chương trình giáo dục trước đó.</p>
+          <p>3. Chính phủ quy định chi tiết về liên thông giữa các cấp học, trình độ đào tạo trong hệ thống giáo dục quốc dân</p>
+        `
+      },
+      {
+        id: 13,
+        title: "Luật Bảo hiểm xã hội 2014",
+        content: "Luật Bảo hiểm xã hội 2014 quy định chế độ, chính sách bảo hiểm xã hội; quyền và trách nhiệm của các bên...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định chế độ, chính sách bảo hiểm xã hội; quyền và trách nhiệm của người lao động, người sử dụng lao động; cơ quan, tổ chức, cá nhân có liên quan đến bảo hiểm xã hội...</p>
+          <p><strong>Điều 2. Đối tượng áp dụng</strong></p>
+          <p>1. Người lao động là công dân Việt Nam thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc, bao gồm:</p>
+          <p><a) Người làm việc theo hợp đồng lao động không xác định thời hạn, hợp đồng lao động xác định thời hạn, hợp đồng lao động theo mùa vụ hoặc theo một công việc nhất định có thời hạn từ đủ 03 tháng đến dưới 12 tháng, kể cả hợp đồng lao động được ký kết giữa người sử dụng lao động với người đại diện theo pháp luật của người dưới 15 tuổi theo quy định của pháp luật về lao động;/p>
+          <p>b) Người làm việc theo hợp đồng lao động có thời hạn từ đủ 01 tháng đến dưới 03 tháng;</p>
+          <p>c) Cán bộ, công chức, viên chức</p>
+          <p>d) Công nhân quốc phòng, công nhân công an, người làm công tác khác trong tổ chức cơ yếu;</p>
+          <p>đ) Sĩ quan, quân nhân chuyên nghiệp quân đội nhân dân; sĩ quan, hạ sĩ quan nghiệp vụ, sĩ quan, hạ sĩ quan chuyên môn kỹ thuật công an nhân dân; người làm công tác cơ yếu hưởng lương như đối với quân nhân;</p>
+          <p>e) Hạ sĩ quan, chiến sĩ quân đội nhân dân; hạ sĩ quan, chiến sĩ công an nhân dân phục vụ có thời hạn; học viên quân đội, công an, cơ yếu đang theo học được hưởng sinh hoạt phí;</p>
+          <p>g) Người đi làm việc ở nước ngoài theo hợp đồng quy định tại Luật người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng;</p>
+          <p>h) Người quản lý doanh nghiệp, người quản lý điều hành hợp tác xã có hưởng tiền lương;</p>
+          <p>i) Người hoạt động không chuyên trách ở xã, phường, thị trấn.</p>
+          <p>2. Người lao động là công dân nước ngoài vào làm việc tại Việt Nam có giấy phép lao động hoặc chứng chỉ hành nghề hoặc giấy phép hành nghề do cơ quan có thẩm quyền của Việt Nam cấp được tham gia bảo hiểm xã hội bắt buộc theo quy định của Chính phủ.</p>
+          <p>3. Người sử dụng lao động tham gia bảo hiểm xã hội bắt buộc bao gồm cơ quan nhà nước, đơn vị sự nghiệp, đơn vị vũ trang nhân dân; tổ chức chính trị, tổ chức chính trị - xã hội, tổ chức chính trị xã hội - nghề nghiệp, tổ chức xã hội - nghề nghiệp, tổ chức xã hội khác; cơ quan, tổ chức nước ngoài, tổ chức quốc tế hoạt động trên lãnh thổ Việt Nam; doanh nghiệp, hợp tác xã, hộ kinh doanh cá thể, tổ hợp tác, tổ chức khác và cá nhân có thuê mướn, sử dụng lao động theo hợp đồng lao động.</p>
+          <p>4. Người tham gia bảo hiểm xã hội tự nguyện là công dân Việt Nam từ đủ 15 tuổi trở lên và không thuộc đối tượng quy định tại khoản 1 Điều này.</p>
+          <p>5. Cơ quan, tổ chức, cá nhân có liên quan đến bảo hiểm xã hội.</p>
+          <p><strong></strong></p>
+          <p>1. Bảo hiểm xã hội là sự bảo đảm thay thế hoặc bù đắp một phần thu nhập của người lao động khi họ bị giảm hoặc mất thu nhập do ốm đau, thai sản, tai nạn lao động, bệnh nghề nghiệp, hết tuổi lao động hoặc chết, trên cơ sở đóng vào quỹ bảo hiểm xã hội.</p>
+          <p>2. Bảo hiểm xã hội bắt buộc là loại hình bảo hiểm xã hội do Nhà nước tổ chức mà người lao động và người sử dụng lao động phải tham gia.</p>
+          <p>3. Bảo hiểm xã hội tự nguyện là loại hình bảo hiểm xã hội do Nhà nước tổ chức mà người tham gia được lựa chọn mức đóng, phương thức đóng phù hợp với thu nhập của mình và Nhà nước có chính sách hỗ trợ tiền đóng bảo hiểm xã hội để người tham gia hưởng chế độ hưu trí và tử tuất.</p>
+          <p>4. Quỹ bảo hiểm xã hội là quỹ tài chính độc lập với ngân sách nhà nước, được hình thành từ đóng góp của người lao động, người sử dụng lao động và có sự hỗ trợ của Nhà nước.</p>
+          <p>5. Thời gian đóng bảo hiểm xã hội là thời gian được tính từ khi người lao động bắt đầu đóng bảo hiểm xã hội cho đến khi dừng đóng. Trường hợp người lao động đóng bảo hiểm xã hội không liên tục thì thời gian đóng bảo hiểm xã hội là tổng thời gian đã đóng bảo hiểm xã hội.</p>
+          <p>6. Thân nhân là con đẻ, con nuôi, vợ hoặc chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, cha vợ hoặc cha chồng, mẹ vợ hoặc mẹ chồng của người tham gia bảo hiểm xã hội hoặc thành viên khác trong gia đình mà người tham gia bảo hiểm xã hội đang có nghĩa vụ nuôi dưỡng theo quy định của pháp luật về hôn nhân và gia đình.</p>
+          <p>7. Bảo hiểm hưu trí bổ sung là chính sách bảo hiểm xã hội mang tính chất tự nguyện nhằm mục tiêu bổ sung cho chế độ hưu trí trong bảo hiểm xã hội bắt buộc, có cơ chế tạo lập quỹ từ sự đóng góp của người lao động và người sử dụng lao động dưới hình thức tài khoản tiết kiệm cá nhân, được bảo toàn và tích lũy thông qua hoạt động đầu tư theo quy định của pháp luật.</p>
+          <p><strong>Điều 4. Các chế độ bảo hiểm xã hội</strong></p>
+          <p>1. Bảo hiểm xã hội bắt buộc có các chế độ sau đây:ốm đau,thai sản, tai nạn lao động bệnh nghề nghiệp, hưu trí, tử tuất.</p>
+          <p>2. Bảo hiểm xã hội tự nguyện có các chế độ sau đây:hưu trí,tử tuất</p>
+          <p>3. Bảo hiểm hưu trí bổ sung do Chính phủ quy định.</p>
+          <p><strong>Điều 5. Nguyên tắc bảo hiểm xã hội</strong></p>
+          <p>1. Mức hưởng bảo hiểm xã hội được tính trên cơ sở mức đóng, thời gian đóng bảo hiểm xã hội và có chia sẻ giữa những người tham gia bảo hiểm xã hội.</p>
+          <p>2. Mức đóng bảo hiểm xã hội bắt buộc được tính trên cơ sở tiền lương tháng của người lao động. Mức đóng bảo hiểm xã hội tự nguyện được tính trên cơ sở mức thu nhập tháng do người lao động lựa chọn.</p>
+          <p>3. Người lao động vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đóng bảo hiểm xã hội tự nguyện được hưởng chế độ hưu trí và chế độ tử tuất trên cơ sở thời gian đã đóng bảo hiểm xã hội. Thời gian đóng bảo hiểm xã hội đã được tính hưởng bảo hiểm xã hội một lần thì không tính vào thời gian làm cơ sở tính hưởng các chế độ bảo hiểm xã hội.</p>
+          <p>4. Quỹ bảo hiểm xã hội được quản lý tập trung, thống nhất, công khai, minh bạch; được sử dụng đúng mục đích và được hạch toán độc lập theo các quỹ thành phần, các nhóm đối tượng thực hiện chế độ tiền lương do Nhà nước quy định và chế độ tiền lương do người sử dụng lao động quyết định.</p>
+          <p>5. Việc thực hiện bảo hiểm xã hội phải đơn giản, dễ dàng, thuận tiện, bảo đảm kịp thời và đầy đủ quyền lợi của người tham gia bảo hiểm xã hội.</p>
+          <p><strong>Điều 6. Chính sách của Nhà nước đối với bảo hiểm xã hội</strong></p>
+          <p>1. Khuyến khích, tạo điều kiện để cơ quan, tổ chức, cá nhân tham gia bảo hiểm xã hội.</p>
+          <p>2. Hỗ trợ người tham gia bảo hiểm xã hội tự nguyện.</p>
+          <p>3. Bảo hộ quỹ bảo hiểm xã hội và có biện pháp bảo toàn, tăng trưởng quỹ.</p>
+          <p>4. Khuyến khích người sử dụng lao động và người lao động tham gia bảo hiểm hưu trí bổ sung.</p>
+          <p>5. Ưu tiên đầu tư phát triển công nghệ thông tin trong quản lý bảo hiểm xã hội.</p>
+          <p><strong>Điều 7. Nội dung quản lý nhà nước về bảo hiểm xã hội</strong></p>
+          <p>1. Ban hành, tổ chức thực hiện văn bản pháp luật, chiến lược, chính sách bảo hiểm xã hội.</p>
+          <p>2. Tuyên truyền, phổ biến chính sách, pháp luật về bảo hiểm xã hội.</p>
+          <p>3. Thực hiện công tác thống kê, thông tin về bảo hiểm xã hội.</p>
+          <p>4. Tổ chức bộ máy thực hiện bảo hiểm xã hội; đào tạo, tập huấn nguồn nhân lực làm công tác bảo hiểm xã hội</p>
+          <p>5. Quản lý về thu, chi, bảo toàn, phát triển và cân đối quỹ bảo hiểm xã hội.</p>
+          <p>6. Thanh tra, kiểm tra việc chấp hành pháp luật về bảo hiểm xã hội; giải quyết khiếu nại, tố cáo và xử lý vi phạm pháp luật về bảo hiểm xã hội.</p>
+          <p>7. Hợp tác quốc tế về bảo hiểm xã hội.</p>
+          <p><strong>Điều 8. Cơ quan quản lý nhà nước về bảo hiểm xã hội</strong></p>
+          <p>1. Chính phủ thống nhất quản lý nhà nước về bảo hiểm xã hội.</p>
+          <p>2. Bộ Lao động - Thương binh và Xã hội chịu trách nhiệm trước Chính phủ thực hiện quản lý nhà nước về bảo hiểm xã hội.</p>
+          <p>3. Bộ, cơ quan ngang bộ trong phạm vi nhiệm vụ, quyền hạn của mình thực hiện quản lý nhà nước về bảo hiểm xã hội.</p>
+          <p>4. Bảo hiểm xã hội Việt Nam tham gia, phối hợp với Bộ Lao động - Thương binh và Xã hội, Bộ Tài chính, Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương (sau đây gọi chung là cấp tỉnh) thực hiện quản lý về thu, chi, bảo toàn, phát triển và cân đối quỹ bảo hiểm xã hội.</p>
+          <p>5. Ủy ban nhân dân các cấp thực hiện quản lý nhà nước về bảo hiểm xã hội trong phạm vi địa phương theo phân cấp của Chính phủ.</p>
+          <p><strong>Điều 9. Hiện đại hóa quản lý bảo hiểm xã hội</strong></p>
+          <p>1. Nhà nước khuyến khích đầu tư phát triển công nghệ và phương tiện kỹ thuật tiên tiến để quản lý, thực hiện bảo hiểm xã hội.</p>
+          <p>2. Đến năm 2020, hoàn thành việc xây dựng và vận hành cơ sở dữ liệu điện tử về quản lý bảo hiểm xã hội trong phạm vi cả nước.</p>
+          <p><strong>Điều 10. Trách nhiệm của Bộ trưởng Bộ Lao động - Thương binh và Xã hội về bảo hiểm xã hội</strong></p>
+          <p>1. Xây dựng chiến lược, quy hoạch, kế hoạch phát triển bảo hiểm xã hội.</p>
+          <p>2. Xây dựng chính sách, pháp luật về bảo hiểm xã hội; trình cơ quan nhà nước có thẩm quyền ban hành hoặc ban hành theo thẩm quyền văn bản pháp luật về bảo hiểm xã hội.</p>
+          <p>3. Xây dựng và trình Chính phủ chỉ tiêu phát triển đối tượng tham gia bảo hiểm xã hội.</p>
+          <p>4. Tuyên truyền, phổ biến chính sách, pháp luật về bảo hiểm xã hội.</p>
+          <p>5. Chỉ đạo, hướng dẫn tổ chức triển khai thực hiện chính sách, pháp luật về bảo hiểm xã hội.</p>
+          <p>6. Thanh tra, kiểm tra, xử lý vi phạm pháp luật, giải quyết khiếu nại, tố cáo về bảo hiểm xã hội, trừ quy định tại khoản 2 Điều 11 của Luật này.</p>
+          <p>7. Trình Chính phủ quyết định biện pháp xử lý trong trường hợp cần thiết để bảo vệ quyền, lợi ích chính đáng về bảo hiểm xã hội của người lao động.</p>
+          <p>8. Thực hiện công tác thống kê, thông tin về bảo hiểm xã hội</p>
+          <p>9. Tổ chức tập huấn, đào tạo về bảo hiểm xã hội.</p>
+          <p>10. Tổ chức nghiên cứu khoa học và hợp tác quốc tế về bảo hiểm xã hội</p>
+          <p>11. Hằng năm, báo cáo Chính phủ về tình hình thực hiện bảo hiểm xã hội.</p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+        `
+      },
+      {
+        id: 14,
+        title: "Luật Bảo hiểm y tế 2008",
+        content: "Luật Bảo hiểm y tế 2008 (sửa đổi 2014) quy định về chế độ, chính sách bảo hiểm y tế...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>1. Luật này quy định về chế độ, chính sách bảo hiểm y tế, bao gồm đối tượng, mức đóng, trách nhiệm và phương thức đóng bảo hiểm y tế; thẻ bảo hiểm y tế; phạm vi được hưởng bảo hiểm y tế; tổ chức khám bệnh, chữa bệnh cho người tham gia bảo hiểm y tế; thanh toán chi phí khám bệnh, chữa bệnh bảo hiểm y tế; quỹ bảo hiểm y tế; quyền và trách nhiệm của các bên liên quan đến bảo hiểm y tế</p>
+          <p>2. Luật này áp dụng đối với tổ chức, cá nhân trong nước và tổ chức, cá nhân nước ngoài tại Việt Nam có liên quan đến bảo hiểm y tế.</p>
+          <p>3. Luật này không áp dụng đối với bảo hiểm y tế mang tính kinh doanh.</p>
+          <p><strongĐiều 2. Giải thích từ ngữ></strongĐiều></p>
+          <p>1. Bảo hiểm y tế là hình thức bảo hiểm được áp dụng trong lĩnh vực chăm sóc sức khỏe, không vì mục đích lợi nhuận, do Nhà nước tổ chức thực hiện và các đối tượng có trách nhiệm tham gia theo quy định của Luật này.</p>
+          <p>2. Bảo hiểm y tế toàn dân là việc các đối tượng quy định trong Luật này đều tham gia bảo hiểm y tế.</p>
+          <p>3. Quỹ bảo hiểm y tế là quỹ tài chính được hình thành từ nguồn đóng bảo hiểm y tế và các nguồn thu hợp pháp khác, được sử dụng để chi trả chi phí khám bệnh, chữa bệnh cho người tham gia bảo hiểm y tế, chi phí quản lý bộ máy của tổ chức bảo hiểm y tế và những khoản chi phí hợp pháp khác liên quan đến bảo hiểm y tế.</p>
+          <p>4. Người sử dụng lao động bao gồm cơ quan nhà nước, đơn vị sự nghiệp công lập, đơn vị vũ trang nhân dân, tổ chức chính trị, tổ chức chính trị - xã hội, tổ chức chính trị xã hội - nghề nghiệp, tổ chức xã hội, tổ chức xã hội - nghề nghiệp, doanh nghiệp, hợp tác xã, hộ kinh doanh cá thể và tổ chức khác; tổ chức nước ngoài, tổ chức quốc tế hoạt động trên lãnh thổ Việt Nam có trách nhiệm đóng bảo hiểm y tế.</p>
+          <p>5. Cơ sở khám bệnh, chữa bệnh bảo hiểm y tế ban đầu là cơ sở khám bệnh, chữa bệnh đầu tiên theo đăng ký của người tham gia bảo hiểm y tế và được ghi trong thẻ bảo hiểm y tế.</p>
+          <p>6. Giám định bảo hiểm y tế là hoạt động chuyên môn do tổ chức bảo hiểm y tế tiến hành nhằm đánh giá sự hợp lý của việc cung cấp dịch vụ y tế cho người tham gia bảo hiểm y tế, làm cơ sở để thanh toán chi phí khám bệnh, chữa bệnh bảo hiểm y tế</p>
+          <p><strong>Điều 3. Nguyên tắc bảo hiểm y tế</strong></p>
+          <p>1. Bảo đảm chia sẻ rủi ro giữa những người tham gia bảo hiểm y tế.</p>
+          <p>2. Mức đóng bảo hiểm y tế được xác định theo tỷ lệ phần trăm của tiền lương, tiền công, tiền lương hưu, tiền trợ cấp hoặc mức lương tối thiểu của khu vực hành chính (sau đây gọi chung là mức lương tối thiểu).</p>
+          <p>3. Mức hưởng bảo hiểm y tế theo mức độ bệnh tật, nhóm đối tượng trong phạm vi quyền lợi của người tham gia bảo hiểm y tế.</p>
+          <p>4. Chi phí khám bệnh, chữa bệnh bảo hiểm y tế do quỹ bảo hiểm y tế và người tham gia bảo hiểm y tế cùng chi trả.</p>
+          <p>5. Quỹ bảo hiểm y tế được quản lý tập trung, thống nhất, công khai, minh bạch, bảo đảm cân đối thu, chi và được Nhà nước bảo hộ.</p>
+          <p><strong>Điều 4. Chính sách của Nhà nước về bảo hiểm y tế</strong></p>
+          <p>1. Nhà nước đóng hoặc hỗ trợ tiền đóng bảo hiểm y tế cho người có công với cách mạng và một số nhóm đối tượng xã hội.</p>
+          <p>2. Nhà nước có chính sách ưu đãi đối với hoạt động đầu tư từ quỹ bảo hiểm y tế để bảo toàn và tăng trưởng quỹ. Nguồn thu của quỹ và số tiền sinh lời từ hoạt động đầu tư từ quỹ bảo hiểm y tế được miễn thuế.</p>
+          <p>3. Nhà nước tạo điều kiện để tổ chức, cá nhân tham gia bảo hiểm y tế hoặc đóng bảo hiểm y tế cho các nhóm đối tượng.</p>
+          <p>4. Nhà nước khuyến khích đầu tư phát triển công nghệ và phương tiện kỹ thuật tiên tiến trong quản lý bảo hiểm y tế.</p>
+          <p><strong>Điều 5. Cơ quan quản lý nhà nước về bảo hiểm y tế</strong></p>
+          <p>1. Chính phủ thống nhất quản lý nhà nước về bảo hiểm y tế.</p>
+          <p>2. Bộ Y tế chịu trách nhiệm trước Chính phủ thực hiện quản lý nhà nước về bảo hiểm y tế.</p>
+          <p>3. Bộ, cơ quan ngang bộ trong phạm vi nhiệm vụ, quyền hạn của mình phối hợp với Bộ Y tế thực hiện quản lý nhà nước về bảo hiểm y tế.</p>
+          <p>4. Uỷ ban nhân dân các cấp trong phạm vi nhiệm vụ, quyền hạn của mình thực hiện quản lý nhà nước về bảo hiểm y tế tại địa phương.</p>
+          <p><strong>Điều 6. Trách nhiệm của Bộ Y tế về bảo hiểm y tế</strong></p>
+          <p>1. Xây dựng chính sách, pháp luật về bảo hiểm y tế, tổ chức hệ thống y tế, tuyến chuyên môn kỹ thuật y tế, nguồn tài chính phục vụ công tác bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân dựa trên bảo hiểm y tế toàn dân;</p>
+          <p>2. Xây dựng chiến lược, quy hoạch, kế hoạch tổng thể phát triển bảo hiểm y tế;</p>
+          <p><3. Ban hành danh mục thuốc, vật tư y tế, dịch vụ kỹ thuật thuộc phạm vi được hưởng của người tham gia bảo hiểm y tế và các quy định chuyên môn kỹ thuật liên quan đến khám bệnh, chữa bệnh bảo hiểm y tế;</p>
+          <p>4. Xây dựng và trình Chính phủ các giải pháp nhằm bảo đảm cân đối quỹ bảo hiểm y tế;</p>
+          <p><5. Tuyên truyền, phổ biến chính sách, pháp luật về bảo hiểm y tế;/p>
+          <p>6. Chỉ đạo, hướng dẫn tổ chức triển khai thực hiện chế độ bảo hiểm y tế;</p>
+          <p>7. Thanh tra, kiểm tra, xử lý vi phạm và giải quyết khiếu nại, tố cáo về bảo hiểm y tế;</p>
+          <p>8. Theo dõi, đánh giá, tổng kết các hoạt động trong lĩnh vực bảo hiểm y tế;</p>
+          <p>9. Tổ chức nghiên cứu khoa học và hợp tác quốc tế về bảo hiểm y tế.</p>
+          <p><strong>Điều 7. Trách nhiệm của Bộ Tài chính về bảo hiểm y tế</strong></p>
+          <p><1. Phối hợp với Bộ Y tế, cơ quan, tổ chức có liên quan xây dựng chính sách, pháp luật về tài chính liên quan đến bảo hiểm y tế./p>
+          <p>2. Thanh tra, kiểm tra việc thực hiện các quy định của pháp luật về chế độ tài chính đối với bảo hiểm y tế, quỹ bảo hiểm y tế.</p>
+          <p><strong>Điều 8. Trách nhiệm của Uỷ ban nhân dân các cấp về bảo hiểm y tế</strong></p>
+          <p>1. Trong phạm vi nhiệm vụ, quyền hạn của mình, Uỷ ban nhân dân các cấp có trách nhiệm sau đây:</p>
+          <p>a) Chỉ đạo tổ chức triển khai thực hiện chính sách, pháp luật về bảo hiểm y tế;</p>
+          <p>b) Bảo đảm kinh phí đóng bảo hiểm y tế cho các đối tượng được ngân sách nhà nước đóng hoặc hỗ trợ theo quy định của Luật này;</p>
+          <p>c) Tuyên truyền, phổ biến chính sách, pháp luật về bảo hiểm y tế;</p>
+          <p>d) Thanh tra, kiểm tra, xử lý vi phạm và giải quyết khiếu nại, tố cáo về bảo hiểm y tế.</p>
+          <p>2. Ngoài việc thực hiện trách nhiệm quy định tại khoản 1 Điều này, Uỷ ban nhân dân tỉnh, thành phố trực thuộc trung ương còn có trách nhiệm quản lý, sử dụng nguồn kinh phí theo quy định tại khoản 2 Điều 35 của Luật này.</p>
+          <p><strong>Điều 9. Tổ chức bảo hiểm y tế</strong></p>
+          <p>1. Tổ chức bảo hiểm y tế có chức năng thực hiện chế độ, chính sách, pháp luật về bảo hiểm y tế, quản lý và sử dụng quỹ bảo hiểm y tế.</p>
+          <p>2. Chính phủ quy định cụ thể về tổ chức, chức năng, nhiệm vụ và quyền hạn của tổ chức bảo hiểm y tế.</p>
+          <p><strongĐiều 10. Kiểm toán quỹ bảo hiểm y tế></strongĐiều></p>
+          <p>Định kỳ 3 năm, Kiểm toán nhà nước thực hiện kiểm toán quỹ bảo hiểm y tế và báo cáo kết quả với Quốc hội.</p>
+          <p>Trường hợp Quốc hội, Uỷ ban thường vụ Quốc hội hoặc Chính phủ yêu cầu, Kiểm toán nhà nước thực hiện kiểm toán đột xuất quỹ bảo hiểm y tế.</p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+
+        `
+      },
+      {
+        id: 15,
+        title: "Luật Khiếu nại 2011",
+        content: "Luật Khiếu nại 2011 quy định về khiếu nại và giải quyết khiếu nại đối với quyết định hành chính...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định về khiếu nại và giải quyết khiếu nại đối với quyết định hành chính, hành vi hành chính của cơ quan hành chính nhà nước, của người có thẩm quyền trong cơ quan hành chính nhà nước; khiếu nại và giải quyết khiếu nại quyết định kỷ luật cán bộ, công chức; tiếp công dân; quản lý và giám sát công tác giải quyết khiếu nại.</p>
+          <p><strong>Điều 2. Giải thích từ ngữ</strong></p>
+          <p>1. Khiếu nại là việc công dân, cơ quan, tổ chức hoặc cán bộ, công chức theo thủ tục do Luật này quy định, đề nghị cơ quan, tổ chức, cá nhân có thẩm quyền xem xét lại quyết định hành chính, hành vi hành chính của cơ quan hành chính nhà nước, của người có thẩm quyền trong cơ quan hành chính nhà nước hoặc quyết định kỷ luật cán bộ, công chức khi có căn cứ cho rằng quyết định hoặc hành vi đó là trái pháp luật, xâm phạm quyền, lợi ích hợp pháp của mình.</p>
+          <p>2. Người khiếu nại là công dân, cơ quan, tổ chức hoặc cán bộ, công chức thực hiện quyền khiếu nại.</p>
+          <p>3. Rút khiếu nại là việc người khiếu nại đề nghị cơ quan, tổ chức, cá nhân có thẩm quyền chấm dứt khiếu nại của mình.</p>
+          <p>4. Cơ quan, tổ chức có quyền khiếu nại là cơ quan nhà nước, tổ chức chính trị, tổ chức chính trị - xã hội, tổ chức xã hội, tổ chức xã hội - nghề nghiệp, tổ chức kinh tế, đơn vị vũ trang nhân dân.</p>
+          <p>5. Người bị khiếu nại là cơ quan hành chính nhà nước hoặc người có thẩm quyền trong cơ quan hành chính nhà nước có quyết định hành chính, hành vi hành chính bị khiếu nại; cơ quan, tổ chức, cá nhân có thẩm quyền có quyết định kỷ luật cán bộ, công chức bị khiếu nại.</p>
+          <p>6. Người giải quyết khiếu nại là cơ quan, tổ chức, cá nhân có thẩm quyền giải quyết khiếu nại.</p>
+          <p>7. Người có quyền, nghĩa vụ liên quan là cá nhân, cơ quan, tổ chức không phải là người khiếu nại, người bị khiếu nại nhưng việc giải quyết khiếu nại có liên quan đến quyền, nghĩa vụ của họ.</p>
+          <p>8. Quyết định hành chính là văn bản do cơ quan hành chính nhà nước hoặc người có thẩm quyền trong cơ quan hành chính nhà nước ban hành để quyết định về một vấn đề cụ thể trong hoạt động quản lý hành chính nhà nước được áp dụng một lần đối với một hoặc một số đối tượng cụ thể.</p>
+          <p><strong>Điều 3. Áp dụng pháp luật về khiếu nại và giải quyết khiếu nại</strong></p>
+          <p>1. Khiếu nại của cơ quan, tổ chức, cá nhân nước ngoài tại Việt Nam và việc giải quyết khiếu nại được áp dụng theo quy định của Luật này, trừ trường hợp điều ước quốc tế mà Cộng hoà xã hội chủ nghĩa Việt Nam là thành viên có quy định khác.</p>
+          <p>2. Khiếu nại và giải quyết khiếu nại đối với quyết định hành chính, hành vi hành chính trong đơn vị sự nghiệp công lập, doanh nghiệp nhà nước được áp dụng theo quy định của Luật này.</p>
+          <p>3. Căn cứ vào Luật này, cơ quan có thẩm quyền của tổ chức chính trị, tổ chức chính trị - xã hội, tổ chức xã hội, tổ chức xã hội - nghề nghiệp hướng dẫn việc khiếu nại và giải quyết khiếu nại trong cơ quan, tổ chức mình.</p>
+          <p>4. Căn cứ vào Luật này, Tòa án nhân dân tối cao, Viện kiểm sát nhân dân tối cao, Kiểm toán nhà nước, Văn phòng Quốc hội, Văn phòng Chủ tịch nước và các cơ quan khác của Nhà nước quy định việc khiếu nại và giải quyết khiếu nại trong cơ quan mình.</p>
+          <p>5. Trường hợp luật khác có quy định khác về khiếu nại và giải quyết khiếu nại thì áp dụng theo quy định của luật đó.</p>
+          <p><strong>Điều 4. Nguyên tắc khiếu nại và giải quyết khiếu nại</strong></p>
+          <p>Việc khiếu nại và giải quyết khiếu nại phải được thực hiện theo quy định của pháp luật; bảo đảm khách quan, công khai, dân chủ và kịp thời.</p>
+          <p><strong>Điều 5. Trách nhiệm giải quyết khiếu nại và phối hợp giải quyết khiếu nại</strong></p>
+          <p>1. Cơ quan, tổ chức, cá nhân trong phạm vi chức năng, nhiệm vụ, quyền hạn của mình có trách nhiệm tiếp nhận, giải quyết kịp thời, đúng pháp luật các khiếu nại, xử lý nghiêm minh người vi phạm; áp dụng biện pháp cần thiết nhằm ngăn chặn thiệt hại có thể xảy ra; bảo đảm cho quyết định giải quyết khiếu nại được thi hành nghiêm chỉnh và phải chịu trách nhiệm trước pháp luật về quyết định của mình.</p>
+          <p>2. Cơ quan, tổ chức hữu quan có trách nhiệm phối hợp với cơ quan, tổ chức, cá nhân có thẩm quyền trong việc giải quyết khiếu nại; cung cấp thông tin, tài liệu có liên quan đến việc khiếu nại theo yêu cầu của cơ quan, tổ chức, cá nhân đó.</p>
+          <p>3. Cơ quan, tổ chức, cá nhân có trách nhiệm kiểm tra, xem xét lại quyết định hành chính, hành vi hành chính, quyết định kỷ luật của mình; nếu trái pháp luật phải kịp thời sửa chữa, khắc phục, tránh phát sinh khiếu nại.</p>
+          <p>Nhà nước khuyến khích việc hòa giải tranh chấp giữa các cơ quan, tổ chức, cá nhân trước khi cơ quan, tổ chức, cá nhân có thẩm quyền giải quyết tranh chấp đó.</p>
+          <p><strong>Điều 6. Các hành vi bị nghiêm cấm</strong></p>
+          <p>1. Cản trở, gây phiền hà cho người thực hiện quyền khiếu nại; đe doạ, trả thù, trù dập người khiếu nại.</p>
+          <p>2. Thiếu trách nhiệm trong việc giải quyết khiếu nại; không giải quyết khiếu nại; làm sai lệch các thông tin, tài liệu, hồ sơ vụ việc khiếu nại; cố ý giải quyết khiếu nại trái pháp luật.</p>
+          <p>3. Ra quyết định giải quyết khiếu nại không bằng hình thức quyết định</p>
+          <p>4. Bao che cho người bị khiếu nại; can thiệp trái pháp luật vào việc giải quyết khiếu nại.</p>
+          <p>5. Cố tình khiếu nại sai sự thật.</p>
+          <p>6. Kích động, xúi giục, cưỡng ép, dụ dỗ, mua chuộc, lôi kéo người khác tập trung đông người khiếu nại, gây rối an ninh trật tự công cộng.</p>
+          <p>7. Lợi dụng việc khiếu nại để tuyên truyền chống Nhà nước, xâm phạm lợi ích của Nhà nước; xuyên tạc, vu khống, đe dọa, xúc phạm uy tín, danh dự của cơ quan, tổ chức, người có trách nhiệm giải quyết khiếu nại, người thi hành nhiệm vụ, công vụ khác.</p>
+          <p>8. Vi phạm quy chế tiếp công dân.</p>
+          <p>9. Vi phạm các quy định khác của pháp luật về khiếu nại và giải quyết khiếu nại.</p>
+          <p><strong>Điều 9. Thời hiệu khiếu nại</strong></p>
+          <p>Thời hiệu khiếu nại là 90 ngày, kể từ ngày nhận được quyết định hành chính hoặc biết được quyết định hành chính, hành vi hành chính.</p>
+          <p>Trường hợp người khiếu nại không thực hiện được quyền khiếu nại theo đúng thời hiệu vì ốm đau, thiên tai, địch họa, đi công tác, học tập ở nơi xa hoặc vì những trở ngại khách quan khác thì thời gian có trở ngại đó không tính vào thời hiệu khiếu nại.</p>
+          <p><strong>Điều 10. Rút khiếu nại</strong></p>
+          <p>Người khiếu nại có thể rút khiếu nại tại bất cứ thời điểm nào trong quá trình khiếu nại và giải quyết khiếu nại; việc rút khiếu nại phải được thực hiện bằng đơn có chữ ký hoặc điểm chỉ của người khiếu nại; đơn xin rút khiếu nại phải gửi đến người có thẩm quyền giải quyết khiếu nại.</p>
+          <p>Người có thẩm quyền giải quyết khiếu nại khi nhận được đơn xin rút khiếu nại thì đình chỉ việc giải quyết và thông báo bằng văn bản cho người khiếu nại về việc đình chỉ giải quyết khiếu nại.</p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+        `
+      },
+      {
+        id: 16,
+        title: "Luật Tố cáo 2018",
+        content: "Luật Tố cáo 2018 quy định về tố cáo và giải quyết tố cáo đối với hành vi vi phạm pháp luật...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định về tố cáo và giải quyết tố cáo đối với hành vi vi phạm pháp luật trong việc thực hiện nhiệm vụ, công vụ; tố cáo và giải quyết tố cáo đối với hành vi vi phạm pháp luật về quản lý nhà nước...</p>
+          <p><strong>Điều 2. Giải thích từ ngữ</strong></p>
+          <p>1. Tố cáo là việc cá nhân theo thủ tục quy định của Luật này báo cho cơ quan, tổ chức, cá nhân có thẩm quyền biết về hành vi vi phạm pháp luật của bất kỳ cơ quan, tổ chức, cá nhân nào gây thiệt hại hoặc đe dọa gây thiệt hại đến lợi ích của Nhà nước, quyền và lợi ích hợp pháp của cơ quan, tổ chức, cá nhân,</p>
+          <p>2. Tố cáo hành vi vi phạm pháp luật trong việc thực hiện nhiệm vụ, công vụ là tố cáo về hành vi vi phạm pháp luật trong việc thực hiện nhiệm vụ,</p>
+          <p>3. Tố cáo hành vi vi phạm pháp luật về quản lý nhà nước trong các lĩnh vực là tố cáo về hành vi vi phạm pháp luật về quản lý nhà nước trong các lĩnh vực của bất kỳ cơ quan, tổ chức, cá nhân nào về việc chấp hành quy định của pháp luật, trừ hành vi vi phạm pháp luật trong việc thực hiện nhiệm vụ, công vụ</p>
+          <p>4. Người tố cáo là cá nhân thực hiện việc tố cáo</p>
+          <p>5. Người bị tố cáo là cơ quan, tổ chức, cá nhân có hành vi bị tố cáo.</p>
+          <p>6. Người giải quyết tố cáo là cơ quan, tổ chức, cá nhân có thẩm quyền giải quyết tố cáo</p>
+          <p>7. Giải quyết tố cáo là việc thụ lý, xác minh, kết luận nội dung tố cáo và xử lý kết luận nội dung tố cáo của người giải quyết tố cáo.</p>
+          <p><strong>Điều 3. Áp dụng pháp luật về tố cáo và giải quyết tố cáo</strong></p>
+          <p>1. Tố cáo và giải quyết tố cáo được áp dụng theo quy định của Luật này và quy định khác của pháp luật có liên quan. Trường hợp luật khác có quy định về tố cáo và giải quyết tố cáo khác với quy định của Luật này thì áp dụng quy định của luật đó.</p>
+          <p>2. Việc tiếp nhận, giải quyết tố giác và tin báo về tội phạm được thực hiện theo quy định của pháp luật về tố tụng hình sự.</p>
+          <p><strong>Điều 4. Nguyên tắc giải quyết tố cáo</strong></p>
+          <p>1. Việc giải quyết tố cáo phải kịp thời, chính xác, khách quan, đúng thẩm quyền, trình tự, thủ tục và thời hạn theo quy định của pháp luật.</p>
+          <p>2. Việc giải quyết tố cáo phải bảo đảm an toàn cho người tố cáo; bảo đảm quyền và lợi ích hợp pháp của người bị tố cáo trong quá trình giải quyết tố cáo.</p>
+          <p><strong>Điều 5. Trách nhiệm của cơ quan, tổ chức, cá nhân có thẩm quyền trong việc tiếp nhận, giải quyết tố cáo</strong></p>
+          <p>1. Cơ quan, tổ chức, cá nhân có thẩm quyền, trong phạm vi nhiệm vụ, quyền hạn của mình, có trách nhiệm sau đây:</p>
+          <p>a) Tổ chức việc tiếp nhận và giải quyết tố cáo theo đúng quy định của pháp luật; áp dụng biện pháp cần thiết nhằm ngăn chặn thiệt hại có thể xảy ra; bảo đảm an toàn cho người tố cáo; xử lý nghiêm minh người có hành vi vi phạm pháp luật và chịu trách nhiệm trước pháp luật về quyết định của mình;</p>
+          <p>b) Bảo đảm quyền và lợi ích hợp pháp của người bị tố cáo khi chưa có kết luận nội dung tố cáo của người giải quyết tố cáo.</p>
+          <p>2. Cơ quan, tổ chức, cá nhân có thẩm quyền trong việc tiếp nhận, giải quyết tố cáo mà không tiếp nhận, không giải quyết tố cáo theo đúng quy định của pháp luật, thiếu trách nhiệm trong việc tiếp nhận, giải quyết tố cáo hoặc giải quyết tố cáo trái pháp luật thì phải bị xử lý nghiêm minh; nếu gây thiệt hại thì phải bồi thường, bồi hoàn theo quy định của pháp luật.</p>
+          <p><strong>Điều 6. Trách nhiệm phối hợp của cơ quan, tổ chức, cá nhân có liên quan trong việc giải quyết tố cáo</strong></p>
+          <p>Trong phạm vi nhiệm vụ, quyền hạn của mình, cơ quan, tổ chức, cá nhân có liên quan có trách nhiệm phối hợp với người giải quyết tố cáo; cung cấp thông tin, tài liệu có liên quan đến nội dung tố cáo theo quy định của pháp luật; áp dụng các biện pháp bảo vệ người tố cáo theo thẩm quyền; xử lý người có hành vi vi phạm pháp luật theo kết luận nội dung tố cáo; xử lý cơ quan, tổ chức, cá nhân có hành vi vi phạm pháp luật về tố cáo.</p>
+          <p><strongĐiều 7. Chấp hành quyết định xử lý hành vi vi phạm pháp luật bị tố cáo></strongĐiều></p>
+          <p>Quyết định xử lý hành vi vi phạm pháp luật bị tố cáo của cơ quan, tổ chức, cá nhân có thẩm quyền phải được cơ quan, tổ chức, cá nhân có liên quan tôn trọng, nghiêm chỉnh chấp hành. Cơ quan, tổ chức, cá nhân có trách nhiệm chấp hành quyết định xử lý hành vi vi phạm pháp luật bị tố cáo mà không chấp hành thì phải bị xử lý nghiêm minh theo quy định của pháp luật.</p>
+          <p><strong>Điều 8. Các hành vi bị nghiêm cấm trong tố cáo và giải quyết tố cáo</strong></p>
+          <p>1. Cản trở, gây khó khăn, phiền hà cho người tố cáo.</p>
+          <p>2. Thiếu trách nhiệm, phân biệt đối xử trong việc giải quyết tố cáo.</p>
+          <p>3. Tiết lộ họ tên, địa chỉ, bút tích của người tố cáo và thông tin khác làm lộ danh tính của người tố cáo.</p>
+          <p>4. Làm mất, làm sai lệch hồ sơ, tài liệu vụ việc tố cáo trong quá trình giải quyết tố cáo.</p>
+          <p>5. Không giải quyết hoặc cố ý giải quyết tố cáo trái pháp luật; lợi dụng chức vụ, quyền hạn trong việc giải quyết tố cáo để thực hiện hành vi trái pháp luật, sách nhiễu, gây phiền hà cho người tố cáo, người bị tố cáo.</p>
+          <p>6. Không thực hiện hoặc thực hiện không đầy đủ trách nhiệm bảo vệ người tố cáo.</p>
+          <p>7. Can thiệp trái pháp luật, cản trở việc giải quyết tố cáo.</p>
+          <p>8. Đe dọa, mua chuộc, trả thù, trù dập, xúc phạm người tố cáo.</p>
+          <p>9. Bao che người bị tố cáo.</p>
+          <p>10. Cố ý tố cáo sai sự thật; cưỡng ép, lôi kéo, kích động, dụ dỗ, mua chuộc người khác tố cáo sai sự thật; sử dụng họ tên của người khác để tố cáo.</p>
+          <p>11. Mua chuộc, hối lộ, đe dọa, trả thù, xúc phạm người giải quyết tố cáo.</p>
+          <p>12. Lợi dụng quyền tố cáo để tuyên truyền chống Nhà nước, xâm phạm lợi ích của Nhà nước; gây rối an ninh, trật tự công cộng; xuyên tạc, vu khống, xúc phạm danh dự, nhân phẩm, uy tín của người khác.</p>
+          <p>13. Đưa tin sai sự thật về việc tố cáo và giải quyết tố cáo.</p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+        `
+      },
+      {
+        id: 17,
+           title: "Luật Khám bệnh, chữa bệnh 2023",
+        content: "Luật Khám bệnh, chữa bệnh 2023 quy định về quyền, nghĩa vụ của người bệnh; người hành nghề khám bệnh...",
+        fullContent: `
+          <h3>Chương I: QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định về quyền, nghĩa vụ của người bệnh; người hành nghề khám bệnh, chữa bệnh; cơ sở khám bệnh, chữa bệnh; chuyên môn kỹ thuật trong khám bệnh, chữa bệnh; khám bệnh, chữa bệnh bằng y học cổ truyền và kết hợp y học cổ truyền với y học hiện đại; khám bệnh, chữa bệnh nhân đạo, không vì mục đích lợi nhuận; chuyển giao kỹ thuật chuyên môn về khám bệnh, chữa bệnh; áp dụng kỹ thuật mới, phương pháp mới và thử nghiệm lâm sàng; sai sót chuyên môn kỹ thuật; điều kiện bảo đảm hoạt động khám bệnh, chữa bệnh; huy động, điều động nguồn lực phục vụ công tác khám bệnh, chữa bệnh trong trường hợp xảy ra thiên tai, thảm họa, dịch bệnh truyền nhiễm thuộc nhóm A hoặc tình trạng khẩn cấp.</p>
+          <p><strong>Điều 2. Giải thích từ ngữ</strong></p>
+          <p>1. Khám bệnh là việc người hành nghề khám bệnh, chữa bệnh sử dụng kiến thức, phương pháp, kỹ thuật chuyên môn để đánh giá tình trạng sức khỏe, nguy cơ đối với sức khỏe và nhu cầu chăm sóc sức khỏe của người bệnh.</p>
+          <p>2. Chữa bệnh là việc người hành nghề khám bệnh, chữa bệnh sử dụng kiến thức, phương pháp, kỹ thuật chuyên môn để giải quyết tình trạng bệnh, ngăn ngừa sự xuất hiện, tiến triển của bệnh hoặc đáp ứng nhu cầu chăm sóc sức khỏe của người bệnh trên cơ sở kết quả khám bệnh.</p>
+          <p>3. Người bệnh là người sử dụng dịch vụ khám bệnh, chữa bệnh</p>
+          <p>4. Người hành nghề khám bệnh, chữa bệnh là người đã được cơ quan có thẩm quyền của Việt Nam cấp giấy phép hành nghề khám bệnh, chữa bệnh (sau đây gọi là người hành nghề).</p>
+          <p><strong>Điều 3. Nguyên tắc trong khám bệnh, chữa bệnh</strong></p>
+          <p>1. Tôn trọng, bảo vệ, đối xử bình đẳng và không kỳ thị, phân biệt đối xử đối với người bệnh.</p>
+          <p>2. Ưu tiên khám bệnh, chữa bệnh đối với trường hợp người bệnh trong tình trạng cấp cứu, trẻ em dưới 06 tuổi, phụ nữ có thai, người khuyết tật đặc biệt nặng, người khuyết tật nặng, người từ đủ 75 tuổi trở lên, người có công với cách mạng phù hợp với đặc thù của cơ sở khám bệnh, chữa bệnh.</p>
+          <p>3. Tôn trọng, hợp tác, bảo vệ người hành nghề, người khác đang thực hiện nhiệm vụ tại cơ sở khám bệnh, chữa bệnh.</p>
+          <p>4. Thực hiện kịp thời và tuân thủ quy định về chuyên môn kỹ thuật.</p>
+          <p>5. Tuân thủ quy tắc đạo đức nghề nghiệp trong hành nghề khám bệnh, chữa bệnh do Bộ trưởng Bộ Y tế ban hành.</p>
+          <p>6. Bình đẳng, công bằng giữa các cơ sở khám bệnh, chữa bệnh</p>
+          <p><strong>Điều 4. Chính sách của Nhà nước về khám bệnh, chữa bệnh</strong></p>
+          <p>1. Nhà nước giữ vai trò chủ đạo trong phát triển hoạt động khám bệnh, chữa bệnh; huy động các nguồn lực xã hội cho hoạt động khám bệnh, chữa bệnh.</p>
+          <p>2. Ưu tiên bố trí ngân sách nhà nước cho các hoạt động sau đây:</p>
+          <p>a) Phát triển cơ sở khám bệnh, chữa bệnh thuộc y tế cơ sở, hệ thống cấp cứu ngoại viện; tập trung đầu tư cho cơ sở khám bệnh, chữa bệnh tại khu vực biên giới, hải đảo, vùng đồng bào dân tộc thiểu số và miền núi, vùng có điều kiện kinh tế - xã hội khó khăn và vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn;</p>
+          <p>b) Khám bệnh, chữa bệnh đối với người có công với cách mạng; trẻ em, người cao tuổi, người khuyết tật, người thuộc hộ nghèo, người thuộc hộ cận nghèo; người đang sinh sống ở khu vực biên giới, hải đảo, vùng có điều kiện kinh tế - xã hội khó khăn và vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn; người mắc bệnh tâm thần, bệnh phong; người mắc bệnh truyền nhiễm thuộc nhóm A; người mắc bệnh truyền nhiễm thuộc nhóm B theo danh mục do Bộ trưởng Bộ Y tế quy định;</p>
+          <p>c) Tăng cường phát triển nguồn nhân lực y tế, đặc biệt là nguồn nhân lực thuộc các lĩnh vực truyền nhiễm, tâm thần, giải phẫu bệnh, pháp y, pháp y tâm thần, hồi sức cấp cứu và chuyên ngành, lĩnh vực khác cần ưu tiên để đáp ứng nhu cầu, điều kiện phát triển kinh tế - xã hội trong từng thời kỳ theo quy định của Chính phủ;</p>
+          <p>d) Nghiên cứu, ứng dụng khoa học, công nghệ, chuyển đổi số trong khám bệnh, chữa bệnh.</p>
+          <p>3. Khuyến khích thực hiện hợp tác công tư; thực hiện ưu đãi đầu tư trong lĩnh vực khám bệnh, chữa bệnh. Cơ sở khám bệnh, chữa bệnh được ưu đãi về tín dụng để đầu tư nâng cao chất lượng khám bệnh, chữa bệnh; được miễn thuế thu nhập doanh nghiệp đối với phần thu nhập không chia mà để lại để đầu tư phát triển cơ sở khám bệnh, chữa bệnh.</p>
+          <p>4. Đầu tư cơ sở khám bệnh, chữa bệnh tại vùng có điều kiện kinh tế - xã hội khó khăn, vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn và cơ sở khám bệnh, chữa bệnh hoạt động không vì mục đích lợi nhuận được xác định thuộc ngành, nghề đặc biệt ưu đãi đầu tư trong Danh mục ngành, nghề ưu đãi đầu tư.</p>
+          <p>5. Thực hiện chế độ luân phiên có thời hạn đối với người hành nghề giữa các cơ sở khám bệnh, chữa bệnh của Nhà nước.</p>
+          <p>6. Có chính sách đãi ngộ đặc biệt đối với người hành nghề.</p>
+          <p>7. Có chính sách phát triển nguồn nhân lực quản lý, quản trị bệnh viện.</p>
+          <p>8. Phát huy vai trò của các tổ chức xã hội - nghề nghiệp về khám bệnh, chữa bệnh trong hoạt động khám bệnh, chữa bệnh.</p>
+          <p>9. Kế thừa và phát huy y học cổ truyền; kết hợp y học cổ truyền với y học hiện đại.</p>
+          <p>10. Kết hợp quân y và dân y trong khám bệnh, chữa bệnh.</p>
+          <p><strong>Điều 5. Quản lý nhà nước về khám bệnh, chữa bệnh</strong></p>
+          <p>1. Nội dung quản lý nhà nước trong khám bệnh, chữa bệnh bao gồm:</p>
+          <p>a) Xây dựng, ban hành và tổ chức thực hiện các văn bản quy phạm pháp luật về khám bệnh, chữa bệnh; ban hành hệ thống tiêu chuẩn, quy chuẩn kỹ thuật khám bệnh, chữa bệnh;</p>
+          <p>b) Xây dựng, ban hành và tổ chức thực hiện chiến lược, chính sách, chương trình, đề án, kế hoạch về khám bệnh, chữa bệnh;</p>
+          <p>c) Xây dựng, ban hành và tổ chức thực hiện quy hoạch hệ thống cơ sở khám bệnh, chữa bệnh theo quy định của pháp luật về quy hoạch;</p>
+          <p>d) Quy định về chuyên môn kỹ thuật, tiêu chí, tiêu chuẩn, quy chuẩn trong khám bệnh, chữa bệnh;</p>
+          <p>đ) Tổ chức, xây dựng, quản lý hệ thống cơ sở khám bệnh, chữa bệnh; đánh giá chất lượng cơ sở khám bệnh, chữa bệnh;</p>
+          <p>e) Cấp, đình chỉ, thu hồi giấy phép hành nghề đối với người hành nghề, giấy phép hoạt động đối với cơ sở khám bệnh, chữa bệnh;</p>
+          <p>2. Trách nhiệm quản lý nhà nước về khám bệnh, chữa bệnh được quy định như sau:</p>
+          <p>a) Chính phủ thống nhất quản lý nhà nước về khám bệnh, chữa bệnh;</p>
+          <p>b) Bộ Y tế chịu trách nhiệm trước Chính phủ thực hiện quản lý nhà nước về khám bệnh, chữa bệnh;</p>
+          <p>c) Bộ Quốc phòng, Bộ Công an, trong phạm vi nhiệm vụ, quyền hạn của mình, thực hiện quản lý nhà nước về khám bệnh, chữa bệnh và có trách nhiệm tổ chức hệ thống và hoạt động khám bệnh, chữa bệnh thuộc thẩm quyền quản lý theo quy định của Luật này;</p>
+          <p>d) Các Bộ, cơ quan ngang Bộ, trong phạm vi nhiệm vụ, quyền hạn của mình, có trách nhiệm phối hợp với Bộ Y tế thực hiện quản lý nhà nước về khám bệnh, chữa bệnh;</p>
+          <p>đ) Ủy ban nhân dân các cấp thực hiện quản lý nhà nước về khám bệnh, chữa bệnh trên địa bàn thuộc thẩm quyền quản lý</p>
+          <p><strong>Điều 6. Tổ chức xã hội - nghề nghiệp về khám bệnh, chữa bệnh</strong></p>
+          <p>Tổ chức xã hội - nghề nghiệp về khám bệnh, chữa bệnh được thành lập và hoạt động theo quy định của pháp luật về hội có trách nhiệm sau đây:</p>
+          <p>2. Tham gia vào quá trình xây dựng chính sách, pháp luật về khám bệnh, chữa bệnh;</p>
+          <p>3. Tham gia các hội đồng chuyên môn, biên soạn giáo trình, tài liệu giảng dạy, tài liệu chuyên môn kỹ thuật, tham gia kiểm tra đánh giá năng lực hành nghề và giám sát việc hành nghề, cập nhật kiến thức y khoa liên tục khi có đề nghị của cơ quan, tổ chức có thẩm quyền;</p>
+          <p>4. Phổ biến, giáo dục, bồi dưỡng kiến thức chuyên môn và chính sách, pháp luật về khám bệnh, chữa bệnh cho các hội viên theo quy định của pháp luật;</p>
+          <p>5. Thực hiện chương trình, dự án, đề tài nghiên cứu, tư vấn, tham gia giám sát, phản biện xã hội về khám bệnh, chữa bệnh theo quy định của pháp luật;</p>
+          <p>6. Tham gia xây dựng và tổ chức triển khai thực hiện quy tắc đạo đức nghề nghiệp; vận động hội viên, tổ chức, cá nhân tham gia hoạt động khám bệnh, chữa bệnh tuân thủ quy định của pháp luật</p>
+          <p>7. Huy động các nguồn lực xã hội để triển khai hoạt động khám bệnh, chữa bệnh theo quy định của pháp luật</p>
+          <p>8. Kiến nghị với cơ quan nhà nước có thẩm quyền xử lý vi phạm pháp luật về khám bệnh, chữa bệnh.</p>
+          <p><strong>Điều 7. Các hành vi bị nghiêm cấm trong hoạt động khám bệnh, chữa bệnh</strong></p>
+          <p>1. Xâm phạm quyền của người bệnh.</p>
+          <p>2. Từ chối hoặc cố ý chậm cấp cứu người bệnh, trừ trường hợp quy định tại Điều 40 của Luật này.</p>
+          <p>3. Khám bệnh, chữa bệnh mà không đáp ứng điều kiện quy định tại Điều 19 của Luật này.</p>
+          <p>4. Khám bệnh, chữa bệnh không đúng phạm vi hành nghề hoặc phạm vi hoạt động được cơ quan có thẩm quyền cho phép, trừ trường hợp cấp cứu hoặc thực hiện khám bệnh, chữa bệnh theo huy động, điều động của cơ quan có thẩm quyền khi xảy ra thiên tai, thảm họa, dịch bệnh truyền nhiễm thuộc nhóm A hoặc tình trạng khẩn cấp.</p>
+          <p>5. Hành nghề khám bệnh, chữa bệnh ngoài thời gian, địa điểm đã đăng ký hành nghề khám bệnh, chữa bệnh (sau đây gọi là đăng ký hành nghề), trừ trường hợp quy định tại khoản 3 Điều 36 của Luật này.</p>
+          <p>6. Không tuân thủ quy định về chuyên môn kỹ thuật; áp dụng phương pháp, kỹ thuật chuyên môn, sử dụng thiết bị y tế chưa được cơ quan có thẩm quyền cho phép.</p>
+          <p>7. Kê đơn, chỉ định sử dụng thuốc chưa được cấp phép lưu hành theo quy định của pháp luật về dược trong khám bệnh, chữa bệnh.</p>
+          <p>8. Có hành vi nhũng nhiễu trong khám bệnh, chữa bện</p>
+          <p>9. Kê đơn thuốc, chỉ định thực hiện các dịch vụ kỹ thuật, thiết bị y tế, gợi ý chuyển người bệnh tới cơ sở khám bệnh, chữa bệnh khác hoặc có hành vi khác nhằm trục lợi</p>
+          <p>10. Tẩy xóa, sửa chữa hồ sơ bệnh án nhằm làm sai lệch thông tin về khám bệnh, chữa bệnh hoặc lập hồ sơ bệnh án giả hoặc lập hồ sơ bệnh án và các giấy tờ khống khác về kết quả khám bệnh, chữa bệnh</p>
+          <p><strong>Điều 8. Người đại diện của người bệnh</strong></p>
+          <p>1. Một người bệnh chỉ có một người đại diện tại một thời điểm.</p>
+          <p>2. Người đại diện của người bệnh phải là người có năng lực hành vi dân sự đầy đủ</p>
+          <p>3. Việc thay thế người đại diện được thực hiện như sau:</p>
+          <p>a) Trường hợp thay thế người đại diện quy định tại điểm a khoản 2 Điều này thì phải có xác nhận của người bệnh</p>
+          <p><b) Trường hợp thay thế người đại diện quy định tại điểm b khoản 2 Điều này thì phải có xác nhận của người bệnh hoặc thành viên gia đình của người bệnh;/p>
+          <p>c) Trường hợp người đại diện là cha mẹ đối với con chưa thành niên thì khi thay thế người đại diện không phải có xác nhận của người bệnh;</p>
+          <p>d) Trường hợp người đại diện là người giám hộ, người do Tòa án chỉ định, người đại diện theo pháp luật của pháp nhân hoặc người được pháp nhân phân công thì việc thay thế người đại diện phải được thực hiện bằng quyết định của cơ quan, tổ chức có thẩm quyền;</p>
+          <p>đ) Trường hợp người đại diện là người đại diện theo ủy quyền thì việc thay thế người đại diện phải được thực hiện bằng văn bản ủy quyền theo quy định</p>
+          <p>4. Quyền và nghĩa vụ của người đại diện, hậu quả pháp lý của hành vi đại diện, thời hạn đại diện, phạm vi đại diện thực hiện theo quy định của Bộ luật Dân sự và quy định khác của pháp luật có liên quan</p>
+          <h3> CHƯƠNG II QUYỀN, NGHĨA VỤ CỦA NGƯỜI BỆNH</h3>
+          <p><strong>Điều 9. Quyền được khám bệnh, chữa bệnh</strong></p>
+          <p>1. Được thông tin, giải thích về tình trạng sức khỏe; phương pháp, dịch vụ khám bệnh, chữa bệnh, giá dịch vụ khám bệnh, chữa bệnh; được hướng dẫn cách tự theo dõi, chăm sóc, phòng ngừa tai biến.</p>
+          <p>2. Được khám bệnh, chữa bệnh bằng phương pháp an toàn phù hợp với bệnh, tình trạng sức khỏe của mình và điều kiện thực tế của cơ sở khám bệnh, chữa bệnh.</p>
+          <p><strong>Điều 10. Quyền được tôn trọng danh dự, bảo vệ sức khỏe và tôn trọng bí mật riêng tư trong khám bệnh, chữa bệnh</strong></p>
+          <p>1. Được tôn trọng về tuổi, giới tính, dân tộc, tôn giáo, tín ngưỡng, tình trạng sức khỏe, điều kiện kinh tế, địa vị xã hội.<p/>
+          <p>2. Được giữ bí mật thông tin trong hồ sơ bệnh án và thông tin khác về đời tư mà người bệnh đã cung cấp cho người hành nghề trong quá trình khám bệnh, chữa bệnh, trừ trường hợp người bệnh đồng ý chia sẻ thông tin theo quy định của pháp luật hoặc trường hợp quy định tại khoản 3 và khoản 4 Điều 69 của Luật này.</p>
+          <p>3. Không bị kỳ thị, phân biệt đối xử, ngược đãi, lạm dụng thể chất, lạm dụng tình dục trong quá trình khám bệnh, chữa bệnh.</p>
+          <p>4. Không bị ép buộc khám bệnh, chữa bệnh, trừ trường hợp bắt buộc chữa bệnh quy định tại khoản 1 Điều 82 của Luật này</p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+        `      
+      },
+      {
+        id: 19,
+        title: "Luật Bảo vệ môi trường 2020",
+        content: "Luật Bảo vệ môi trường 2020 quy định về hoạt động bảo vệ môi trường; chính sách, biện pháp...",
+        fullContent: `
+          <h3>Chương I: QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định về hoạt động bảo vệ môi trường; chính sách, biện pháp và nguồn lực để bảo vệ môi trường; quyền, nghĩa vụ và trách nhiệm của cơ quan, tổ chức, cộng đồng dân cư,hộ gia đình và cá nhân trong hoạt động bảo vệ môi trường.</p>
+          <p><strong>Điều 2. Đối tượng áp dụng</strong></p>
+          <p>Luật này áp dụng đối với cơ quan, tổ chức, cộng đồng dân cư, hộ gia đình và cá nhân trên lãnh thổ nước Cộng hòa xã hội chủ nghĩa Việt Nam, bao gồm đất liền, hải đảo, vùng biển, lòng đất và vùng trời.</p>
+          <p><strong>Điều 4. Nguyên tắc bảo vệ môi trường</strong></p>
+          <p>1. Bảo vệ môi trường là quyền, nghĩa vụ và trách nhiệm của mọi cơ quan, tổ chức, cộng đồng dân cư, hộ gia đình và cá nhân.</p>
+          <p>2. Bảo vệ môi trường là điều kiện, nền tảng, yếu tố trung tâm, tiên quyết cho phát triển kinh tế - xã hội bền vững. Hoạt động bảo vệ môi trường phải gắn kết với phát triển kinh tế, quản lý tài nguyên và được xem xét, đánh giá trong quá trình thực hiện các hoạt động phát triển.</p>
+          <p>3. Bảo vệ môi trường gắn kết hài hòa với an sinh xã hội, quyền trẻ em, bình đẳng giới, bảo đảm quyền mọi người được sống trong môi trường trong lành.</p>
+          <p>4. Hoạt động bảo vệ môi trường phải được tiến hành thường xuyên, công khai, minh bạch; ưu tiên dự báo, phòng ngừa ô nhiễm, sự cố, suy thoái môi trường, quản lý rủi ro về môi trường, giảm thiểu phát sinh chất thải, tăng cường tái sử dụng, tái chế chất thải để khai thác giá trị tài nguyên của chất thải.</p>
+          <p>5. Bảo vệ môi trường phải phù hợp với quy luật, đặc điểm tự nhiên, văn hóa, lịch sử, cơ chế thị trường, trình độ phát triển kinh tế - xã hội; thúc đẩy phát triển vùng đồng bào dân tộc thiểu số và miền núi.</p>
+          <p>6. Cơ quan, tổ chức, cộng đồng dân cư, hộ gia đình và cá nhân được hưởng lợi từ môi trường có nghĩa vụ đóng góp tài chính cho hoạt động bảo vệ môi trường; gây ô nhiễm, sự cố và suy thoái môi trường phải chi trả, bồi thường thiệt hại, khắc phục, xử lý và chịu trách nhiệm khác theo quy định của pháp luật.</p>
+          <p>7. Hoạt động bảo vệ môi trường bảo đảm không gây phương hại chủ quyền, an ninh và lợi ích quốc gia, gắn liền với bảo vệ môi trường khu vực và toàn cầu.</p>
+          <p><strong>Điều 5. Chính sách của Nhà nước về bảo vệ môi trường</strong></p>
+          <p>1. Tạo điều kiện thuận lợi cho cơ quan, tổ chức, cộng đồng dân cư, hộ gia đình và cá nhân tham gia thực hiện, kiểm tra, giám sát hoạt động bảo vệ môi trường.</p>
+          <p>2. Tuyên truyền, giáo dục kết hợp với biện pháp hành chính, kinh tế và biện pháp khác để tăng cường việc tuân thủ pháp luật về bảo vệ môi trường, xây dựng văn hóa bảo vệ môi trường.</p>
+          <p>3. Chú trọng bảo tồn đa dạng sinh học, bảo vệ môi trường di sản thiên nhiên; khai thác, sử dụng hợp lý và tiết kiệm tài nguyên thiên nhiên; phát triển năng lượng sạch và năng lượng tái tạo; phát triển hạ tầng kỹ thuật bảo vệ môi trường.</p>
+          <p>4. Ưu tiên xử lý ô nhiễm môi trường, phục hồi hệ sinh thái tự nhiên bị suy thoái, chú trọng bảo vệ môi trường khu dân cư.</p>
+          <p>5. Đa dạng hóa các nguồn vốn đầu tư cho bảo vệ môi trường; bố trí khoản chi riêng cho bảo vệ môi trường trong ngân sách nhà nước với tỷ lệ tăng dần theo khả năng của ngân sách nhà nước và yêu cầu, nhiệm vụ bảo vệ môi trường; ưu tiên nguồn kinh phí cho các nhiệm vụ trọng điểm về bảo vệ môi trường.</p>
+          <p>6. Bảo đảm quyền lợi của tổ chức, cộng đồng dân cư, hộ gia đình và cá nhân đóng góp cho hoạt động bảo vệ môi trường; ưu đãi, hỗ trợ hoạt động bảo vệ môi trường; thúc đẩy sản phẩm, dịch vụ thân thiện môi trường.</p>
+          <p>7. Tăng cường nghiên cứu khoa học, phát triển công nghệ xử lý ô nhiễm, tái chế, xử lý chất thải; ưu tiên chuyển giao và áp dụng công nghệ tiên tiến, công nghệ cao, công nghệ thân thiện môi trường, kỹ thuật hiện có tốt nhất; tăng cường đào tạo nguồn nhân lực về bảo vệ môi trường.</p>
+          <p8. Tôn vinh, khen thưởng cơ quan, tổ chức, cộng đồng dân cư, hộ gia đình và cá nhân có đóng góp tích cực trong hoạt động bảo vệ môi trường theo quy định của pháp luật.></p8.>
+          <p>9. Mở rộng, tăng cường hội nhập, hợp tác quốc tế và thực hiện cam kết quốc tế về bảo vệ môi trường.</p>
+          <p>10. Thực hiện sàng lọc dự án đầu tư theo tiêu chí về môi trường; áp dụng công cụ quản lý môi trường phù hợp theo từng giai đoạn của chiến lược, quy hoạch, chương trình và dự án đầu tư.</p>
+          <p>11. Lồng ghép, thúc đẩy các mô hình kinh tế tuần hoàn, kinh tế xanh trong xây dựng và thực hiện chiến lược, quy hoạch, kế hoạch, chương trình, đề án, dự án phát triển kinh tế - xã hội.</p>
+          <p><strong>Điều 6. Các hành vi bị nghiêm cấm trong hoạt động bảo vệ môi trường</strong></p>
+          <p>1. Vận chuyển, chôn, lấp, đổ, thải, đốt chất thải rắn, chất thải nguy hại không đúng quy trình kỹ thuật, quy định của pháp luật về bảo vệ môi trường.</p>
+          <p>2. Xả nước thải, xả khí thải chưa được xử lý đạt quy chuẩn kỹ thuật môi trường ra môi trường.</p>
+          <p>3. Phát tán, thải ra môi trường chất độc hại, vi rút độc hại có khả năng lây nhiễm cho con người, động vật, vi sinh vật chưa được kiểm định, xác súc vật chết do dịch bệnh và tác nhân độc hại khác đối với sức khỏe con người, sinh vật và tự nhiên.</p>
+          <p>4. Gây tiếng ồn, độ rung vượt mức cho phép theo quy chuẩn kỹ thuật môi trường; xả thải khói, bụi, khí có mùi độc hại vào không khí.</p>
+          <p>5. Thực hiện dự án đầu tư hoặc xả thải khi chưa đủ điều kiện theo quy định của pháp luật về bảo vệ môi trường.</p>
+          <p>6. Nhập khẩu, tạm nhập, tái xuất, quá cảnh chất thải từ nước ngoài dưới mọi hình thức.</p>
+          <p>7. Nhập khẩu trái phép phương tiện, máy móc, thiết bị đã qua sử dụng để phá dỡ, tái chế.</p>
+          <p>8. Không thực hiện công trình, biện pháp, hoạt động phòng ngừa, ứng phó, khắc phục sự cố môi trường theo quy định của pháp luật về bảo vệ môi trường và quy định khác của pháp luật có liên quan.</p>
+          <p>9. Che giấu hành vi gây ô nhiễm môi trường, cản trở, làm sai lệch thông tin, gian dối trong hoạt động bảo vệ môi trường dẫn đến hậu quả xấu đối với môi trường.</p>
+          <p>10. Sản xuất, kinh doanh sản phẩm gây nguy hại cho sức khỏe con người, sinh vật và tự nhiên; sản xuất, sử dụng nguyên liệu, vật liệu xây dựng chứa yếu tố độc hại vượt mức cho phép theo quy chuẩn kỹ thuật môi trường.</p>
+          <p>11. Sản xuất, nhập khẩu, tạm nhập, tái xuất và tiêu thụ chất làm suy giảm tầng ô-dôn theo quy định của điều ước quốc tế về các chất làm suy giảm tầng ô-dôn mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên.</p>
+          <p>12. Phá hoại, xâm chiếm trái phép di sản thiên nhiên.</p>
+          <p>13. Phá hoại, xâm chiếm công trình, thiết bị, phương tiện phục vụ hoạt động bảo vệ môi trường</p>
+          <p>14. Lợi dụng chức vụ, quyền hạn để làm trái quy định của pháp luật về bảo vệ môi trường</p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+        `
+      },
+      {
+        id:18,
+        title: "Luật Người cao tuổi 2009",
+        content: "Luật Người cao tuổi 2009 quy định về quyền và nghĩa vụ của người cao tuổi; trách nhiệm của gia đình, Nhà nước...",
+        fullContent: `
+          <h3>Chương I: NHỮNG QUY ĐỊNH CHUNG</h3>
+          <p><strong>Điều 1. Phạm vi điều chỉnh</strong></p>
+          <p>Luật này quy định về quyền và nghĩa vụ của người cao tuổi; trách nhiệm của gia đình, Nhà nước và xã hội trong việc phụng dưỡng, chăm sóc và phát huy vai trò người cao tuổi; Hội người cao tuổi Việt Nam.</p>
+          <p><strong>Điều 2. Người cao tuổi</strong></p>
+          <p>Người cao tuổi được quy định trong Luật này là công dân Việt Nam từ đủ 60 tuổi trở lên.</p>
+          <p><strong>Điều 3. Quyền và nghĩa vụ của người cao tuổi</strong></p>
+          <p>1. Người cao tuổi có các quyền sau đây:</p>
+          <p>a) Được bảo đảm các nhu cầu cơ bản về ăn, mặc, ở, đi lại, chăm sóc sức khoẻ;</p>
+          <p>b) Quyết định sống chung với con, cháu hoặc sống riêng theo ý muốn;</p>
+          <p>c) Được ưu tiên khi sử dụng các dịch vụ theo quy định của Luật này và các quy định khác của pháp luật có liên quan;</p>
+          <p>d) Được tạo điều kiện tham gia hoạt động văn hoá, giáo dục, thể dục, thể thao, giải trí, du lịch và nghỉ ngơi;</p>
+          <p>đ) Được tạo điều kiện làm việc phù hợp với sức khoẻ, nghề nghiệp và các điều kiện khác để phát huy vai trò người cao tuổi;  </p>
+          <p>g) Được ưu tiên nhận tiền, hiện vật cứu trợ, chăm sóc sức khỏe và chỗ ở nhằm khắc phục khó khăn ban đầu khi gặp khó khăn do hậu quả thiên tai hoặc rủi ro bất khả kháng khác;</p>
+          <p>h) Được tham gia Hội người cao tuổi Việt Nam theo quy định của Điều lệ Hội;</p>
+          <p>i) Các quyền khác theo quy định của pháp luật.</p>
+          <p>2. Người cao tuổi có các nghĩa vụ sau đây</p>
+          <p><a) Nêu gương sáng về phẩm chất đạo đức, lối sống mẫu mực; giáo dục thế hệ trẻ giữ gìn và phát huy truyền thống tốt đẹp của dân tộc; gương mẫu chấp hành và vận động gia đình, cộng đồng chấp hành chủ trương, đường lối của Đảng, pháp luật của Nhà nước;/p>
+          <p>b) Truyền đạt kinh nghiệm quý cho thế hệ sau;</p>
+          <p>c) Các nghĩa vụ khác theo quy định của pháp luật.</p>
+          <p><strong>Điều 4. Chính sách của Nhà nước đối với người cao tuổi</strong></p>
+          <p>1. Bố trí ngân sách hằng năm phù hợp để thực hiện chính sách chăm sóc và phát huy vai trò người cao tuổi.</p>
+          <p>2. Bảo trợ xã hội đối với người cao tuổi theo quy định của Luật này và các quy định khác của pháp luật có liên quan.</p>
+          <p>3. Lồng ghép chính sách đối với người cao tuổi trong chính sách phát triển kinh tế - xã hội.</p>
+          <p>4. Phát triển ngành lão khoa đáp ứng nhu cầu khám bệnh, chữa bệnh cho người cao tuổi; đào tạo nhân viên chăm sóc người cao tuổi.</p>
+          <p>5. Khuyến khích, tạo điều kiện cho người cao tuổi rèn luyện sức khoẻ; tham gia học tập, hoạt động văn hoá, tinh thần; sống trong môi trường an toàn và được tôn trọng về nhân phẩm; phát huy vai trò người cao tuổi trong sự nghiệp xây dựng và bảo vệ Tổ quốc.</p>
+          <p><6. Khuyến khích, hỗ trợ cơ quan, tổ chức, cá nhân thực hiện tuyên truyền, giáo dục ý thức kính trọng, biết ơn người cao tuổi, chăm sóc, phát huy vai trò người cao tuổi./p>
+          <p>7. Khen thưởng cơ quan, tổ chức, cá nhân có thành tích xuất sắc trong việc chăm sóc, phát huy vai trò người cao tuổi.</p>
+          <p>8. Xử lý nghiêm minh cơ quan, tổ chức, cá nhân có hành vi vi phạm quy định của Luật này và các quy định khác của pháp luật có liên quan.</p>
+          <p><strong>Điều 5. Trách nhiệm của cơ quan, tổ chức, gia đình và cá nhân</strong></p>
+          <p>1. Cơ quan tổ chức trong phạm vi nhiệm vụ, quyền hạn của mình có trách nhiệm chăm sóc, bảo vệ quyền và lợi ích hợp pháp của người cao tuổi.</p>
+          <p>2. Mặt trận Tổ quốc Việt Nam và các tổ chức thành viên, các tổ chức khác có trách nhiệm tuyên truyền, vận động nhân dân nâng cao trách nhiệm chăm sóc và phát huy vai trò người cao tuổi; tham gia giám sát việc thực hiện chính sách, pháp luật về người cao tuổi.</p>
+          <p>3. Gia đình người cao tuổi có trách nhiệm chủ yếu trong việc phụng dưỡng người cao tuổi.</p>
+          <p>4. Cá nhân có trách nhiệm kính trọng và giúp đỡ người cao tuổi.</p>
+          <p><strong>Điều 6. Ngày người cao tuổi Việt Nam</strong></p>
+          <p>Ngày 06 tháng 6 hằng năm là Ngày người cao tuổi Việt Nam.</p>
+          <p<strong>Điều 7. Quỹ chăm sóc và phát huy vai trò người cao tuổi </strong>></p>
+          <p>1. Quỹ chăm sóc và phát huy vai trò người cao tuổi là quỹ xã hội, từ thiện.</p>
+          <p>2. Quỹ chăm sóc và phát huy vai trò người cao tuổi được hình thành từ các nguồn sau đây:</p>
+          <p>a) Đóng góp tự nguyện, tài trợ của tổ chức, cá nhân trong nước và nước ngoài;</p>
+          <p>b) Hỗ trợ từ ngân sách nhà nước;</p>
+          <p>c) Các khoản thu hợp pháp khác</p>
+          <p>3. Việc thành lập, hoạt động và quản lý Quỹ chăm sóc và phát huy vai trò người cao tuổi được thực hiện theo quy định của pháp luật.</p>
+          <p><strong>Điều 8. Hợp tác quốc tế về người cao tuổi</strong></p>
+          <p>1. Hợp tác quốc tế về người cao tuổi được thực hiện trên cơ sở tôn trọng độc lập, chủ quyền, toàn vẹn lãnh thổ, bình đẳng, phù hợp với pháp luật Việt Nam và pháp luật quốc tế.</p>
+          <p>2. Nội dung hợp tác quốc tế về người cao tuổi bao gồm:</p>
+          <p>a) Xây dựng và thực hiện chương trình, dự án hợp tác quốc tế về người cao tuổi;</p>
+          <p>b) Tham gia tổ chức quốc tế; ký kết, gia nhập và thực hiện điều ước quốc tế, thỏa thuận quốc tế liên quan đến người cao tuổi;</p>
+          <p>c) Trao đổi thông tin, kinh nghiệm về chăm sóc và phát huy vai trò người cao tuổi.</p>
+          <p><strong>Điều 9. Các hành vi bị cấm</strong></p>
+          <p>1. Lăng mạ, ngược đãi, xúc phạm, hành hạ, phân biệt đối xử đối với người cao tuổi.</p>
+          <p>2. Xâm phạm, cản trở người cao tuổi thực hiện quyền về hôn nhân, quyền về sở hữu tài sản và các quyền hợp pháp khác.</p>
+          <p>3. Không thực hiện nghĩa vụ phụng dưỡng người cao tuổi.</p>
+          <p>4. Lợi dụng việc chăm sóc, phụng dưỡng người cao tuổi để vụ lợi.</p>
+          <p>5. Ép buộc người cao tuổi lao động hoặc làm những việc trái với quy định của pháp luật.</p>
+          <p>6. Ép buộc, kích động, xúi giục, giúp người khác thực hiện hành vi vi phạm pháp luật đối với người cao tuổi. </p>
+          <p>7. Trả thù, đe doạ người giúp đỡ người cao tuổi, người phát hiện, báo tin ngăn chặn hành vi vi phạm pháp luật đối với người cao tuổi.</p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+          <p></p>
+        `
+      }
+         ];
+
+    const lawList = document.getElementById('law-list');
+    const searchInput = document.getElementById('search');
+    const voiceBtn = document.getElementById('voice-btn');
+
+    // --- DOM của Modal ---
+    const modal = document.getElementById('law-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const speakModalBtn = document.getElementById('speak-modal-btn');
+
+
+        function displayLaws(data) {
+      lawList.innerHTML = '';
+      if (data.length === 0) {
+        lawList.innerHTML = '<p style="text-align: center;">❌ Không tìm thấy văn bản phù hợp.</p>';
+        return;
+      }
+      data.forEach(law => {
+        const div = document.createElement('div');
+        div.className = 'law';
+        // --- THAY ĐỔI: Đã gỡ bỏ emoji 📖 ---
+        div.innerHTML = `<h2>${law.title}</h2><p>${law.content}</p>`;
+        // Khi click vào luật → Mở Modal
+        div.addEventListener('click', () => openModal(law.title, law.fullContent));
+        lawList.appendChild(div);
+      });
+    }
+    function openModal(title, fullContent) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = fullContent;
+      modal.style.display = 'flex';
+           modalBody.scrollTop = 0;
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+      window.speechSynthesis.cancel(); 
+    }
+
+       closeModalBtn.addEventListener('click', closeModal);
+    window.addEventListener('click', (event) => {
+      if (event.target == modal) {
+        closeModal();
+      }
+    });
+
+       speakModalBtn.addEventListener('click', () => {
+      // Lấy textContent để loại bỏ các thẻ HTML khi đọc
+      speakText(modalBody.textContent);
+    });
+
+   
+    searchInput.addEventListener('input', () => {
+      const keyword = searchInput.value.toLowerCase();
+      const filtered = laws.filter(l => 
+        l.title.toLowerCase().includes(keyword) || 
+        l.content.toLowerCase().includes(keyword)
+      );
+      displayLaws(filtered);
+    });
+
+      function speakText(text) {
+      if (!text) return;
+      window.speechSynthesis.cancel(); // hủy nếu đang đọc
+      const speech = new SpeechSynthesisUtterance(text);
+      speech.lang = 'vi-VN';
+      speech.rate = 1;
+      speech.pitch = 1;
+      window.speechSynthesis.speak(speech);
+    }
+
+        voiceBtn.addEventListener('click', () => {
+      if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        alert('Trình duyệt của bạn không hỗ trợ nhận diện giọng nói!');
+        return;
+      }
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'vi-VN';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.start();
+      voiceBtn.textContent = '🎧'; 
+      voiceBtn.classList.add('listening'); 
+      recognition.onresult = (event) => {
+        const voiceText = event.results[0][0].transcript;
+        searchInput.value = voiceText;
+        // Tự động lọc sau khi có kết quả
+        const filtered = laws.filter(l => 
+          l.title.toLowerCase().includes(voiceText.toLowerCase()) || 
+          l.content.toLowerCase().includes(voiceText.toLowerCase())
+        );
+        displayLaws(filtered);
+      };
+
+      recognition.onerror = (event) => {
+        console.error(event.error);
+        alert('Lỗi nhận diện giọng nói: ' + event.error);
+      };
+
+      recognition.onend = () => {
+        voiceBtn.textContent = '🎤';
+        voiceBtn.classList.remove('listening'); // Xóa class
+      };
+    });
+    displayLaws(laws);
+  </script>
+
+</body>
+</html>
